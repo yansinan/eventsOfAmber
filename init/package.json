@@ -1,5 +1,5 @@
 {
-  "name": "eggjs",
+  "name": "eventsOfAmber",
   "version": "1.0.0",
   "description": "",
   "private": true,
@@ -8,7 +8,11 @@
   },
   "dependencies": {
     "egg": "^3",
-    "egg-scripts": "^2"
+    "egg-scripts": "^2",
+    "egg-view-nunjucks": "^2.3.0",
+    "moment": "^2.29.4",
+    "shortid": "^2.2.16",
+    "ws": "^8.10.0"
   },
   "devDependencies": {
     "egg-bin": "^5",
@@ -21,10 +25,10 @@
     "node": ">=16.0.0"
   },
   "scripts": {
-    "start": "egg-scripts start --daemon --title=egg-server-eggjs",
-    "stop": "egg-scripts stop --title=egg-server-eggjs",
+    "start": "egg-scripts start --daemon --title=egg-server-eventsOfAmber",
+    "stop": "egg-scripts stop --title=egg-server-eventsOfAmber",
     "dev": "egg-bin dev",
-    "debug": "egg-bin debug",
+    "debug": "egg-bin debug --title=egg-server-eventsOfAmber --port 8080",
     "test": "npm run lint -- --fix && npm run test-local",
     "test-local": "egg-bin test",
     "cov": "egg-bin cov",
