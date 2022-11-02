@@ -2,7 +2,7 @@
  * @Author: doramart 
  * @Date: 2019-06-21 11:14:02 
  * @Last Modified by: dr
- * @Last Modified time: 2022-11-01 21:36:22
+ * @Last Modified time: 2022-11-02 00:11:09
  */
 
 
@@ -25,6 +25,23 @@ const _addActionUserInfo = (ctx, params = {}) => {
     return infoStr;
 }
 
+// 校验合法ID
+const checkCurrentId = (ids) => {
+  if (!ids) return false;
+  let idState = true;
+  let idsArr = ids.split(',');
+  if (typeof idsArr === "object" && idsArr.length > 0) {
+    for (let i = 0; i < idsArr.length; i++) {
+      if (!shortid.isValid(idsArr[i])) {
+        idState = false;
+        break;
+      }
+    }
+  } else {
+    idState = false;
+  }
+  return idState;
+}
 /**
  * 通用列表
  * @method list
