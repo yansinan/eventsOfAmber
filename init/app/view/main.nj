@@ -6,7 +6,7 @@
                 <ul>
                     {%for d in resDB%}
                     <li>
-                    {{d.date}}{{d.dateFull}}
+                    {{d.name}}{{d.strDate}} {{d.strTime}}
                     <button id="$bnRemoveEvnet" onclick="eBnRemoveEvent('{{d._id}}')" type="button" class="btn btn-outline-secondary btn-lg"><i class="bi-trash-fill"></i></button>
 
                     </li>
@@ -18,23 +18,18 @@
 
             {% block addNewRec %}
                 {# 添加新记录 #}
-                <div id="$addDate" class="row date">
-                    <input class="col" type="date" />
-                    {# <label for="timeEvent">Choose time: </label> #}
-                    <input id="timeEvent" type="time" name="timeEvent" value="13:30" />
-                </div>
 
-                <div class="accordion" id="$accordionNewData">
+                <div class="accordion" id="accordionNewData">
                     <div class="accordion-item">
                         <button class="h2 accordion-button accordion-header" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
                             IPad
                         </button>
                         <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionNewData">
-                            <i class="bi-emoji-dizzy-fill"></i>
-                            <i class="bi-emoji-frown-fill"></i>
-                            <i class="bi-emoji-neutral-fill"></i>
-                            <i class="bi-emoji-smile-fill"></i>
-                            <i class="bi-emoji-laughing-fill"></i>
+                            <form id="newFeeling">
+                            {{DateTimePicker(strDateNow,strTimeNow)}}
+
+                            {{FeelingRadio(data)}}
+                            </form>
                         </div>
                     </div>
                     <div class="accordion-item">

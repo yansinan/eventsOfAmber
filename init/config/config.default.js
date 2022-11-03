@@ -43,7 +43,7 @@ module.exports = appInfo => {
       root: [
         path.join(appInfo.baseDir, 'app/view'),
         path.join(appInfo.baseDir, 'app/public'),
-        // path.join(appInfo.baseDir, 'app/public/components'),
+        path.join(appInfo.baseDir, 'app/public/components'),
       ].join(','),
     },
   };

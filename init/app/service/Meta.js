@@ -2,7 +2,7 @@
  * @Author: dr 
  * @Date: 2022-11-01 20:02:02 
  * @Last Modified by: dr
- * @Last Modified time: 2022-11-02 00:17:47
+ * @Last Modified time: 2022-11-02 05:41:44
  */
 // app/service/user.js
 const Service = require('egg').Service;
@@ -83,16 +83,19 @@ class UserService extends Service {
         return _count(this.model, params);
     }
     // 添加
-    async add(mapData,dateTime) {
-        debugger;
-        const payload={name:"ipad情绪"};
-        return this._create(this.model, payload);
+    async add(data) {
+        const payload=data || {name:"ipad情绪"};
+        
+        let infoStr = 'params: ' + JSON.stringify(payload) + ',';
+        this.ctx.logger.info(infoStr);
+        
+        return _create(this.model, payload);
     }
     async create(payload) {
         return _create(this.model, payload);
     }
-    async removes(res, values, key = '_id') {
-        return _removes(res, this.model, values, key);
+    async removes(ctx, values, key = '_id') {
+        return _removes(ctx, this.model, values, key);
     }
     
 

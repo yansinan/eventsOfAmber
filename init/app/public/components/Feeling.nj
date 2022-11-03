@@ -1,0 +1,16 @@
+{% macro FeelingRadio(strDateNow,strTimeNow) %}
+    <div class="input-group feeling">
+        <input type="radio" class="btn-check" name="feeling" id="feeling0" autocomplete="off" onchange="eRadioFeeling(0)" value="0">
+        <label class="btn btn-outline-danger" for="feeling0"><i class="bi-emoji-dizzy-fill"></i></label>
+        <input type="radio" class="btn-check" name="feeling" id="feeling1" autocomplete="off" onchange="eRadioFeeling(1)" value="1">
+        <label class="btn btn-outline-primary" for="feeling1"><i class="bi-emoji-frown-fill"></i></label>
+        <input type="radio" class="btn-check" name="feeling" id="feeling2" autocomplete="off" onchange="eRadioFeeling(2)" value="2">
+        <label class="btn btn-outline-secondary" for="feeling2"><i class="bi-emoji-neutral-fill"></i></label>
+        <input type="radio" class="btn-check" name="feeling" id="feeling3" autocomplete="off" onchange="eRadioFeeling(3)" value="3">
+        <label class="btn btn-outline-warning" for="feeling3"><i class="bi-emoji-smile-fill"></i></label>
+        <input type="radio" class="btn-check" name="feeling" id="feeling4" autocomplete="off" onchange="eRadioFeeling(4)" value="4">
+        <label class="btn btn-outline-success" for="feeling4"><i class="bi-emoji-laughing-fill"></i></label>
+        {# 备注 #}
+        <input type="text" class="form-control" name="comment" placeholder="备注" aria-label="便于记录">
+    </div>
+{% endmacro %}

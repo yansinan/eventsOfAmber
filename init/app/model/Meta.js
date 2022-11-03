@@ -2,7 +2,7 @@
  * @Author: dr 
  * @Date: 2022-11-01 21:32:27 
  * @Last Modified by: dr
- * @Last Modified time: 2022-11-01 21:48:39
+ * @Last Modified time: 2022-11-02 05:35:31
  */
 module.exports = app => {
     const mongoose = app.mongoose;
@@ -29,7 +29,7 @@ module.exports = app => {
             type: String,
             'default': shortid.generate,
         },
-        date: { type: Date ,'default': new Date() },
+        dateTime: { type: Date ,'default': new Date() },
         name:{
             type: String,
         },
@@ -41,14 +41,16 @@ module.exports = app => {
 
     // 添加索引
     schema.index({
-        date:1,
+        dateTime:1,
         // uAuthor: 1
     }); // 添加索引
 
     // 年份信息
-    schema.virtual('dateFull').get(function () {
-        return moment(this.date).format("YYYY-MM-DD");
+    schema.virtual('strDate').get(function () {
+        return moment(this.dateTime).format("YYYY-MM-DD");
     });
-
+    schema.virtual('strTime').get(function () {
+        return moment(this.dateTime).format("HH:mm");
+    });
     return mongoose.model('Meta', schema);
   }

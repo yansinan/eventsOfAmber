@@ -1,0 +1,17 @@
+.row.date{
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+.feeling{
+    display: flex;
+    flex-wrap: nowrap;
+}
+.feeling label{
+    font-size:5rem;
+    border: 0px;
+    flex: 1;
+}
+.feeling input{
+
+}

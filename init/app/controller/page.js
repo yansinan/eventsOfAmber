@@ -1,7 +1,7 @@
 'use strict';
 
 const Controller = require('egg').Controller;
-
+const moment=require("moment");
 
 class HomeController extends Controller {
   // 添加页
@@ -12,7 +12,9 @@ class HomeController extends Controller {
     let pageData={
       player:{
         // src:"/api/video/"+bvid+"?p="+p+"&qn=16",
-      }
+      },
+      strDateNow:moment().format("YYYY-MM-DD"),
+      strTimeNow:moment().format("HH:mm"),
     }
     
     // 读取收藏的专辑
@@ -37,7 +39,39 @@ class HomeController extends Controller {
       ctx.throw(500,"模板渲染错误");
     }
   }
+  // 添加|更新
+  async set(){
+    const { ctx } = this;
+    const {model,id}=ctx.params;
+    // ctx.query;
+    // ctx.request.body //
+    const data=ctx.request.body;
+    let res={errors:true,};
+    // 判断是否新增？
+    let listAction=data._id.split("new");
+    let isNew=listAction.length>1 && listAction[0]=="";
+    // 新增
+    if(isNew){
+      let type=listAction[1];
+      // name字段？
+      data.name=data.name || type || data._id;
+      delete data._id;//删除newFeeling
 
+      res=await this.service.meta.add(data);
+    }else{
+      // 非新增 确认库里有id
+      debugger;
+    }
+    
+    // debugger;
+    if(!res.errors){
+      ctx.body={
+        status:200,
+        dom:"",
+        res,
+      }
+    }
+  }
   // 删除
   async remove(){
     const { ctx } = this;
