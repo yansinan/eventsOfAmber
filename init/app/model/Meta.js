@@ -2,7 +2,7 @@
  * @Author: dr 
  * @Date: 2022-11-01 21:32:27 
  * @Last Modified by: dr
- * @Last Modified time: 2022-11-02 05:35:31
+ * @Last Modified time: 2022-11-03 05:14:18
  */
 module.exports = app => {
     const mongoose = app.mongoose;
@@ -12,7 +12,7 @@ module.exports = app => {
 
     // 模型参数
     let optionsSchema={
-        discriminatorKey:"meta",
+        // discriminatorKey:"meta",
         collection: 'metas',
         toJSON:{
             getters: true,
@@ -29,28 +29,20 @@ module.exports = app => {
             type: String,
             'default': shortid.generate,
         },
-        dateTime: { type: Date ,'default': new Date() },
         name:{
             type: String,
         },
-        listMetas:[{
+        value:{},
+        list:[{
             type: String,
             ref: 'Meta'
         }],
+        parent:{
+            type:String,
+            ref:"Meta",
+        },
     },optionsSchema);
-
-    // 添加索引
-    schema.index({
-        dateTime:1,
-        // uAuthor: 1
-    }); // 添加索引
-
-    // 年份信息
-    schema.virtual('strDate').get(function () {
-        return moment(this.dateTime).format("YYYY-MM-DD");
-    });
-    schema.virtual('strTime').get(function () {
-        return moment(this.dateTime).format("HH:mm");
-    });
-    return mongoose.model('Meta', schema);
+    app.model=app.model || {};
+    app.model.modelMeta=app.model.modelMeta || mongoose.model('Meta', schema);
+    return app.model.modelMeta;
   }

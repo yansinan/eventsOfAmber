@@ -2,7 +2,7 @@
  * @Author: dr 
  * @Date: 2022-11-01 20:02:02 
  * @Last Modified by: dr
- * @Last Modified time: 2022-11-02 05:41:44
+ * @Last Modified time: 2022-11-03 07:02:23
  */
 // app/service/user.js
 const Service = require('egg').Service;
@@ -36,8 +36,8 @@ class UserService extends Service {
     // 相关查询模板
     constListPopulate=[
         {
-            path: 'listMetas',
-            select: 'date _id listMetas'
+            path: 'list',
+            select: 'name value _id list'
         },
     ]
     get model(){

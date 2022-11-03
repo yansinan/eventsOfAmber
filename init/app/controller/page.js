@@ -22,6 +22,15 @@ class HomeController extends Controller {
 
     // const testDB=await this.service.meta.create({name:"ipad情绪"});
     let payload = ctx.query;
+
+    // 查找顶级数据，分类；
+    let resTop = await this.service.meta.list(payload, {
+      query: {parent:""},
+      searchKeys: ['name', '_id', 'date', 'discription'],
+    });
+    pageData.listTypes=resTop.docs;
+
+    // 
     let res=await this.service.meta.list(payload, {
       // query: {},
       searchKeys: ['name', '_id', 'date', 'discription'],
@@ -39,55 +48,7 @@ class HomeController extends Controller {
       ctx.throw(500,"模板渲染错误");
     }
   }
-  // 添加|更新
-  async set(){
-    const { ctx } = this;
-    const {model,id}=ctx.params;
-    // ctx.query;
-    // ctx.request.body //
-    const data=ctx.request.body;
-    let res={errors:true,};
-    // 判断是否新增？
-    let listAction=data._id.split("new");
-    let isNew=listAction.length>1 && listAction[0]=="";
-    // 新增
-    if(isNew){
-      let type=listAction[1];
-      // name字段？
-      data.name=data.name || type || data._id;
-      delete data._id;//删除newFeeling
 
-      res=await this.service.meta.add(data);
-    }else{
-      // 非新增 确认库里有id
-      debugger;
-    }
-    
-    // debugger;
-    if(!res.errors){
-      ctx.body={
-        status:200,
-        dom:"",
-        res,
-      }
-    }
-  }
-  // 删除
-  async remove(){
-    const { ctx } = this;
-    const {id}=ctx.params;
-    
-    let targetIds = id || ctx.query.ids || [];
-    let res=await this.service.meta.removes(ctx,targetIds);
-    if(res.ok==1){
-      ctx.body={
-        status:200,
-        dom:"",
-        res,
-      }
-    }
-
-  }
 }
 
 module.exports = HomeController;

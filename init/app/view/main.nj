@@ -12,6 +12,10 @@
                     </li>
                     {%endfor%}
                 </ul>
+                {# 添加元数据 #}
+                {{editMeta("Meta",listTypes)}}
+                {# 添加标签||模板 #}
+                {{editMeta("Template",listTypes)}}
             </div>
 
             {% endblock %}
