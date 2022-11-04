@@ -1,54 +1,54 @@
 {% extends "default.nj" %}
 
-            {% block top %}
-            {# 顶部 #}
-            <div id="$timerContainer" class="row timer">
-                <ul>
-                    {%for d in resDB%}
-                    <li>
-                    {{d.name}}{{"("+d.parent.name+")" if d.parent else ""}}:{{d.value}}
-                    {{d.strDate}} {{d.strTime}}
-                    {# 编辑list #}
-                    {{editListMetas(d,listLogs)}}
-                    {# 删除某条记录 #}
-                    <button id="$bnRemoveEvnet" onclick="eBnRemoveEvent('{{d._id}}')" type="button" class="btn btn-outline-secondary btn-lg"><i class="bi-trash-fill"></i></button>
+{% block top %}
+{# 顶部 #}
+{# 事件列表 #}
+<div class="row">
+    <ul>
+        {#  
+        {%for d in listTemplates%}
+        <li>
+        {{d.name}}{{"("+d.parent.name+")" if d.parent else ""}}:{{d.value}}
+        {{d.strDate}} {{d.strTime}}
 
-                    </li>
-                    {%endfor%}
-                </ul>
-                {# 添加元数据 #}
-                {{editMeta("Meta",listTypes)}}
-                {# 添加标签||模板 #}
-                {{editMeta("Template",listTypes)}}
-                
+        </li>
+        {%endfor%}
+        #}
+        {{manageTemplate(listTemplates,listLogs)}}
+    </ul>
+    {# 添加元数据 #}
+    {% set domOption %}
+        <option value="">顶级:""</option>
+        {% for meta in listTypes %}
+        <option value="{{meta._id}}" {{ "selected" if (valueSelected==meta.value or valueSelected==meta._id) else "" }}>{{meta.name}}:{{meta.value}}</option>
+        {% endfor %}
+    {% endset %}
+    {{editMeta("Meta",domOption)}}
+    {# 添加标签||模板 #}
+    {# {{editMeta("Template",domOption)}} #}
+    
+</div>
+
+{% endblock %}
+
+{% block addNewRec %}
+    {# 添加新记录 #}
+
+    <div class="accordion" id="accordionNewData">
+        {%for template in listTemplates%}
+        <div id="template_{{template._id}}" class="accordion-item">
+            <button class="h2 accordion-button accordion-header" type="button" data-bs-toggle="collapse" data-bs-target="#template_{{template._id}} .collapse.createEvent" aria-expanded="true" aria-controls="collapse_{{template._id}}">
+                {{template.name}}                    
+            </button>
+
+            <div class="accordion-collapse collapse createEvent {{"show" if loop.index==1 else ""}}" data-bs-parent="#accordionNewData">
+                <form id="newFeeling">
+                {{DateTimePicker(strDateNow,strTimeNow)}}
+
+                {{FeelingRadio(data)}}
+                </form>
             </div>
-
-            {% endblock %}
-
-            {% block addNewRec %}
-                {# 添加新记录 #}
-
-                <div class="accordion" id="accordionNewData">
-                    <div class="accordion-item">
-                        <button class="h2 accordion-button accordion-header" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                            IPad
-                        </button>
-                        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionNewData">
-                            <form id="newFeeling">
-                            {{DateTimePicker(strDateNow,strTimeNow)}}
-
-                            {{FeelingRadio(data)}}
-                            </form>
-                        </div>
-                    </div>
-                    <div class="accordion-item">
-                        <button class="h2 accordion-button accordion-header collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                            上学路上
-                        </button>
-                        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionNewData">
-                            <strong>This is the second item's accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
-                        </div>
-                    </div>
-
-                </div>
-            {% endblock %}
+        </div>
+        {%endfor%}
+    </div>
+{% endblock %}

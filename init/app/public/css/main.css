@@ -36,8 +36,8 @@ form.editMeta .input-group>select.form-select{
     border-style: dashed;
 }
 @media (prefers-color-scheme: dark) {
-    body,button, input, optgroup, select, textarea,label    { background:  #333!important; }
-    body,button, input, optgroup, select, textarea    { color: white!important; }
+    body,button, input, optgroup, select, textarea,label, .accordion-item    { background:  #333!important; }
+    body,button, input, optgroup, select, textarea, .accordion-item    { color: white!important; }
     /* .night.dark-scheme { background: black; color:  #ddd; } */
   }
   

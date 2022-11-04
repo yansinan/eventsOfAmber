@@ -24,6 +24,8 @@
         {% from "components/EditMeta.nj" import editMeta %}
         {% from "components/EditMeta.nj" import editListMetas %}
 
+        {# 模板列表，管理编辑 #}
+        {% from "components/ManageTemplate.nj" import manageTemplate %}
 
         {# flvplayer #}
         {# <script type="text/javascript" src='/public/js/flvplayer.js'></script> #}

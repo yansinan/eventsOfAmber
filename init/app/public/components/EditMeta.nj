@@ -1,40 +1,50 @@
-{% macro editMeta(model,listSelection) %}
-        <form class="editMeta" name="addNewTag" action="/add/{{model}}" method="post">
-            <label>添加{{model}}</label>
-            <div class="input-group mb-3">
-                <select class="form-control form-select" name="parent" {{ "" if model=="Meta" else "disabled" }} aria-label="Default select example">
-                    <option value="">顶级:""</option>
-                    {% for meta in listSelection %}
-                    <option value="{{meta._id}}" {{ "selected" if (model==meta.value or model==meta._id) else "" }}>{{meta.name}}:{{meta.value}}</option>
-                    {% endfor %}
-                </select>
-                <input type="text" class="form-control" name="name" id="nameNewTag" placeholder="名称" autocomplete="off" onchange="" value="">
-            </div>
-            {# <input type="text" class="" name="parent" id="typeNewTag" autocomplete="off" onchange="" value=""> #}
-            {# <label class="btn btn-outline-danger" for="typeNewTag">类型</label> #}
-            {# <input type="text" class="form-control" name="value" id="valueNewTag" placeholder="值" autocomplete="off" onchange="" value=""> #}
-            <textarea name="value" rows="5" minlength="0" placeholder="输入值"></textarea>
+{% macro selectParent(domOption,valueSelected,isDisabled) %}
+<select class="form-control form-select" name="parent" {{ "disabled" if isDisabled else "" }} aria-label="Default select example">
+    {{domOption | safe}}
+</select>
+{% endmacro %}
 
-            {# 备注 #}
-            {# <input type="text" class="form-control" name="comment" placeholder="备注" aria-label="便于记录"> #}
-            <button type="submit">保存</button>
-        </form>
+{% macro editMeta(model,domOption) %}
+<form class="editMeta" name="addNewTag" action="/add/{{model}}" method="post">
+    <label>添加{{model}}</label>
+    <div class="input-group mb-3">
+        {# (false if model=="Meta" else true) #}
+        {{selectParent(domOption,model, false)}}
+        <input type="text" class="form-control" name="name" placeholder="名称" autocomplete="off" onchange="" value="">
+        <input type="text" class="form-control" name="value" placeholder="输入值" autocomplete="off" onchange="" value="">
+
+        {# <textarea name="value" rows="1" minlength="0" placeholder="输入值"></textarea> #}
+        <button type="submit">保存</button>
+    </div>
+    {# <input type="text" class="" name="parent" id="typeNewTag" autocomplete="off" onchange="" value=""> #}
+    {# <label class="btn btn-outline-danger" for="typeNewTag">类型</label> #}
+    {# <input type="text" class="form-control" name="value" id="valueNewTag" placeholder="值" autocomplete="off" onchange="" value=""> #}
+
+    {# 备注 #}
+    {# <input type="text" class="form-control" name="comment" placeholder="备注" aria-label="便于记录"> #}
+</form>
 {% endmacro %}
 
 
+{# 编辑list #}
 {% macro editListMetas(d,listLogs) %}
-    {# 编辑list #}
     {# 新增的list #}
     <div id="editList_{{d._id}}" class="row gx-2 editList">
         {# 已有的list #}
-        {% for v in d.list %}
-        <select class="form-select selectList" oninput="eChangeSelectListMetas(event)" data-id-meta="{{d._id}}" data-idx="{{loop.index}}">
-            {% for meta in listLogs %}
-                {% if meta.parent.value=="Log" %}
-                <option value="{{meta._id}}" {{ "selected" if (meta._id == v._id) else "" }}>{{meta.name}}:{{meta.value}}</option>
-                {% endif %}
-            {% endfor %}
-        </select>
+        {% for metaElement in d.list %}
+            {# #}
+            <select class="form-select selectList editList" onchange="eChangeSelectListMetas(event)" data-id-meta="{{d._id}}" data-idx="{{loop.index0}}">
+                {% for log in listLogs %}
+                    {% if log.parent.value=="Log" %}
+                    <option value="{{log._id}}" {{ "selected" if (log._id == metaElement._id) else "" }}>{{log.name}}:{{log.value}}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+            {# 编辑 #}
+            {# <button type="button"  data-bs-toggle="collapse" data-bs-target="#editList_{{d._id}} .collapse.selectList.add" class="btn btn-outline-secondary btn-lg col-auto border-dashed"><i class="bi-pencil"></i></button> #}
+            {# 保存按钮 #}
+            {# <button type="button"  data-bs-toggle="collapse" data-bs-target="#editList_{{d._id}} .collapse.selectList.add" class="btn btn-outline-secondary btn-lg col-auto border-dashed"><i class="bi-cloud-arrow-up-fill"></i></button> #}
+
         {% endfor %}
         {# 
         <select class="collapse form-select selectList add" oninput="eChangeSelectListMetas(event)" data-id-meta="{{d._id}}" data-idx="{{idx}}">
@@ -46,6 +56,7 @@
             {% endfor %}
         </select> 
         #}
+        {# 
         <form class="editMeta" name="addNewTag" action="/add/{{model}}" method="post">
 
             <label>添加{{"Log"}}</label>
@@ -56,11 +67,23 @@
                     <option value="{{v._id}}">{{v.name}}:{{v.value}}</option>
                     {% endfor %}
                 </select>
+                {{selectParent(listLogs,v._id )}}
                 <input type="text" class="form-control" name="name" id="nameNewTag" placeholder="名称" autocomplete="off" onchange="" value="">
             </div>
             <textarea name="value" rows="5" minlength="0" placeholder="输入值"></textarea>
             <button type="submit">保存</button>
         </form>
+        #}
+        <div class="collapse selectList add">
+            {% set domOption %}
+                <option value="">选择记录类型</option>
+                {% for log in listLogs %}
+                <option value="{{log._id}}">{{log.name}}:{{log.value}}</option>
+                {% endfor %}
+            {% endset %}
+            {{editMeta(model,domOption,false)}}
+        </div>
     </div>
-    <button type="button"  data-bs-toggle="collapse" data-bs-target="#editList_{{d._id}} select.selectList.add" class="btn btn-outline-secondary btn-lg col-auto border-dashed"><i class="bi-plus-lg"></i></button>
+    {# 添加按钮 #}
+    <button type="button"  data-bs-toggle="collapse" data-bs-target="#editList_{{d._id}} .collapse.selectList.add" class="btn btn-outline-secondary btn-lg col-auto border-dashed"><i class="bi-plus-lg"></i></button>
 {% endmacro %}

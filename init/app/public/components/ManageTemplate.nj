@@ -1,0 +1,35 @@
+{% from "components/EditMeta.nj" import editMeta %}
+{% from "components/EditMeta.nj" import editListMetas %}
+
+
+{% macro manageTemplate(listTemplates,listLogs) %}
+{# 管理模板 #}
+
+<div class="accordion" id="accordionListTemplates">
+    {%for template in listTemplates%}
+    <div id="template_{{template._id}}" class="accordion-item">
+            <div class="input-group">
+                <div class="title flex-fill">
+                    {{template.name}}
+                </div>
+                {# 
+                <button class="h2 accordion-button accordion-header" type="button" data-bs-toggle="collapse" data-bs-target="#collapse_{{template._id}}" aria-expanded="true" aria-controls="collapse_{{template._id}}">
+                    {{template.name}}                    
+                </button>
+                #}
+                {# 编辑 #}
+                <button type="button"  data-bs-toggle="collapse" data-bs-target="#template_{{template._id}} .collapse.editTemplate" class="btn btn-outline-secondary btn-lg col-auto border-0"><i class="bi-pencil"></i></button>
+                {# 展开/收拢 #}
+                {# <button type="button"  data-bs-toggle="collapse" data-bs-target="#template_{{template._id}} .collapse.editTemplate" class="btn btn-outline-secondary btn-lg col-auto border-0"><i class="bi-chevron-up"></i></button> #}
+            </div>
+
+        <div class="accordion-collapse collapse editTemplate" data-bs-parent="#accordionListTemplates">
+            {# 编辑list #}
+            {{editListMetas(template,listLogs)}}
+            {# 删除某条记录 #}
+            <button id="$bnRemoveEvnet" onclick="eBnRemoveEvent('{{d._id}}')" type="button" class="btn btn-outline-secondary btn-lg"><i class="bi-trash-fill"></i></button>
+        </div>
+    </div>
+    {%endfor%}
+</div>
+{% endmacro %}
