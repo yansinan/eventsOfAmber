@@ -44,8 +44,10 @@ class HomeController extends Controller {
     const { ctx } = this;
     let {model,id}=ctx.params;
     id=id || "";
+    // 确认model,为后面取service
     model=model || "Meta";
     model=model.toLowerCase();
+    
     // ctx.query;
     // ctx.request.body //
     const data=ctx.request.body;
@@ -53,23 +55,45 @@ class HomeController extends Controller {
     // 判断是否新增？
     let listAction=data._id ? data._id.split("new") : ["",model];
     let isNew=listAction.length>1 && listAction[0]=="";
-    // 新增
+    // 新增meta
     if(isNew){
-      let type=listAction[1];
-      // delete data._id;//删除newFeeling
-      const objMeta={
-        dateTime:data.dateTime,
-        // name字段？
-        name:data.name || type || data._id,
-        value:data.value,
-        parent:data.parent,
-        list:data.list,
-      }
-      res=await this.service[model].add(objMeta);
+      // let type=listAction[1];
+      res=await this.service[model].add(data);
     }else{
       // 非新增 确认库里有id
       debugger;
     }
+    
+    // debugger;
+    if(!res.errors){
+      ctx.body={
+        status:200,
+        dom:"",
+        res,
+      }
+    }
+  }
+  // 更新
+  async update(){
+    const { ctx } = this;
+    let {id}=ctx.params;
+    
+    if(!id)throw Error("api.update没有指定id");
+    // 确认id有效;
+    let resFind=await this.service.meta.get({
+      query:{
+        _id:id,
+      }
+    })
+    if(!resFind || !resFind._id)throw Error(`数据库中未找到[id:${id}]`);
+    const model=resFind && resFind.parent && resFind.parent.value ? resFind.parent.value : "meta";
+    // ctx.query;
+    // ctx.request.body //
+    const data=ctx.request.body;
+    let res={errors:true,};
+    // debugger;
+
+    res=await this.service.meta.update(id,data);
     
     // debugger;
     if(!res.errors){

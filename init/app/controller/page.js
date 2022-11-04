@@ -24,16 +24,19 @@ class HomeController extends Controller {
     let payload = ctx.query;
 
     // 查找顶级数据，分类；
-    let resTop = await this.service.meta.list(payload, {
-      query: {parent:""},
-      searchKeys: ['name', '_id', 'date', 'discription'],
-    });
-    pageData.listTypes=resTop.docs;
+    pageData.listTypes= await this.service.meta.listTop();
 
-    // 
+    // 查找Logs清单
+    pageData.listLogs=await this.service.meta.listChildrenOf("Log");
+    // 查找Template清单
+    pageData.listTemplates=await this.service.meta.listChildrenOf("Template");
+
+    // 查找Event清单
+    pageData.listEvents=await this.service.meta.listChildrenOf("Event");
+
     let res=await this.service.meta.list(payload, {
       // query: {},
-      searchKeys: ['name', '_id', 'date', 'discription'],
+      searchKeys: ['name', '_id', 'value',"parent"],
     });
     pageData.resDB=res.docs;
     // debugger;

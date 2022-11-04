@@ -30,6 +30,8 @@ document.eBnRemoveEvent = function(id){
 //     let time=$time.value || false;
 //     return new Date(date+" "+time);
 // }
+
+// 查找控件的父级form
 document.getFormParent=function($t){
     let $parent=$t.parentNode;
     let $formParent=false;
@@ -57,7 +59,7 @@ document.funGetForm=function(strNameForm){
     debugger;
     return objData;
 }
-// 表单有更新
+// 创建meta表单有更新
 document.eChangeForm=function(idForm){
     const $target=window.event.currentTarget;
     const $form=document.getFormParent($target);
@@ -69,6 +71,55 @@ document.eChangeForm=function(idForm){
     data._id=idForm;
     return data;
 }
+
+// 编辑meta.list(增删)
+function updateListMetas(idMetaOwner,data){
+    fetch(new Request(`/update/${idMetaOwner}`),{
+        method: 'post',
+        body: JSON.stringify(data),
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    }).then(response => {
+        return response.text();
+    }).then(res => {
+        // 在这个then里面我们能拿到最终的数据
+        let objData=JSON.parse(res);
+        if(objData.status==200){
+            console.log("res::",objData);
+            // let domToAppend=document.createRange().createContextualFragment(objData.dom);
+            // 替换dom
+            // let $serachResult=window.$serachResult;
+            // $serachResult.replaceChildren(domToAppend)
+        }
+    })
+}
+document.eChangeSelectListMetas=function(e){
+    const $t=e.currentTarget;
+    const idSelected=$t.value;
+    if(!idSelected)return;
+    // 组装list的变化
+    const idx=$t.dataset.idx || -1;
+    const idMetaOwner=$t.dataset.idMeta;
+    let data={};
+    // 新增
+    if(!idx || idx==-1){
+        data={
+            $push:{"list":idSelected},
+        }
+    }else{
+        // 修改
+        data={
+            $set:{
+                ["list."+idx]:idSelected,
+            }
+        }
+    }
+    debugger;
+    updateListMetas(idMetaOwner,data)
+
+}
+
 // 点选情绪量级
 document.eRadioFeeling = function(level){
     // document.ws && document.ws.command("getCollection",[bvid]);
