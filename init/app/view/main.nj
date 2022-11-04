@@ -6,7 +6,11 @@
                 <ul>
                     {%for d in resDB%}
                     <li>
-                    {{d.name}}{{d.strDate}} {{d.strTime}}
+                    {{d.name}}{{"("+d.parent.name+")" if d.parent else ""}}:{{d.value}}
+                    {{d.strDate}} {{d.strTime}}
+                    {# 编辑list #}
+                    {{editListMetas(d,listLogs)}}
+                    {# 删除某条记录 #}
                     <button id="$bnRemoveEvnet" onclick="eBnRemoveEvent('{{d._id}}')" type="button" class="btn btn-outline-secondary btn-lg"><i class="bi-trash-fill"></i></button>
 
                     </li>
@@ -16,6 +20,7 @@
                 {{editMeta("Meta",listTypes)}}
                 {# 添加标签||模板 #}
                 {{editMeta("Template",listTypes)}}
+                
             </div>
 
             {% endblock %}

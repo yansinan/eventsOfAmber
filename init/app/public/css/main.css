@@ -15,3 +15,34 @@
 .feeling input{
 
 }
+
+/* Meta编辑卡片 */
+form.editMeta{
+    max-width:20rem;
+}
+form.editMeta .input-group>select.form-select{
+    flex: 0 1 8rem;
+}
+
+/* Meta.list编辑 */
+.editList select.selectList{
+    width: auto;
+    margin-right: calc(var(--bs-gutter-x) * .5);
+    margin-left: calc(var(--bs-gutter-x) * .5);
+}
+
+/* 边框样式 */
+.border-dashed{
+    border-style: dashed;
+}
+@media (prefers-color-scheme: dark) {
+    body,button, input, optgroup, select, textarea,label    { background:  #333!important; }
+    body,button, input, optgroup, select, textarea    { color: white!important; }
+    /* .night.dark-scheme { background: black; color:  #ddd; } */
+  }
+  
+  @media (prefers-color-scheme: light) {
+    /* body,button, input, optgroup, select, textarea,label   { background: white; color:  #555; } */
+    
+    /* .night.light-scheme { background:  #eee; color: black; } */
+  }

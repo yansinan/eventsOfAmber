@@ -1,0 +1,66 @@
+{% macro editMeta(model,listSelection) %}
+        <form class="editMeta" name="addNewTag" action="/add/{{model}}" method="post">
+            <label>添加{{model}}</label>
+            <div class="input-group mb-3">
+                <select class="form-control form-select" name="parent" {{ "" if model=="Meta" else "disabled" }} aria-label="Default select example">
+                    <option value="">顶级:""</option>
+                    {% for meta in listSelection %}
+                    <option value="{{meta._id}}" {{ "selected" if (model==meta.value or model==meta._id) else "" }}>{{meta.name}}:{{meta.value}}</option>
+                    {% endfor %}
+                </select>
+                <input type="text" class="form-control" name="name" id="nameNewTag" placeholder="名称" autocomplete="off" onchange="" value="">
+            </div>
+            {# <input type="text" class="" name="parent" id="typeNewTag" autocomplete="off" onchange="" value=""> #}
+            {# <label class="btn btn-outline-danger" for="typeNewTag">类型</label> #}
+            {# <input type="text" class="form-control" name="value" id="valueNewTag" placeholder="值" autocomplete="off" onchange="" value=""> #}
+            <textarea name="value" rows="5" minlength="0" placeholder="输入值"></textarea>
+
+            {# 备注 #}
+            {# <input type="text" class="form-control" name="comment" placeholder="备注" aria-label="便于记录"> #}
+            <button type="submit">保存</button>
+        </form>
+{% endmacro %}
+
+
+{% macro editListMetas(d,listLogs) %}
+    {# 编辑list #}
+    {# 新增的list #}
+    <div id="editList_{{d._id}}" class="row gx-2 editList">
+        {# 已有的list #}
+        {% for v in d.list %}
+        <select class="form-select selectList" oninput="eChangeSelectListMetas(event)" data-id-meta="{{d._id}}" data-idx="{{loop.index}}">
+            {% for meta in listLogs %}
+                {% if meta.parent.value=="Log" %}
+                <option value="{{meta._id}}" {{ "selected" if (meta._id == v._id) else "" }}>{{meta.name}}:{{meta.value}}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+        {% endfor %}
+        {# 
+        <select class="collapse form-select selectList add" oninput="eChangeSelectListMetas(event)" data-id-meta="{{d._id}}" data-idx="{{idx}}">
+            <option value="">选择日志类型</option>
+            {% for meta in listLogs %}
+                {% if meta.parent.value=="Log" %}
+                <option value="{{meta._id}}" {{ "selected" if (model==meta.value or model==meta._id) else "" }}>{{meta.name}}:{{meta.value}}</option>
+                {% endif %}
+            {% endfor %}
+        </select> 
+        #}
+        <form class="editMeta" name="addNewTag" action="/add/{{model}}" method="post">
+
+            <label>添加{{"Log"}}</label>
+            <div class="input-group mb-3">
+                <select class="form-control form-select" name="parent" aria-label="Default select example">
+                    <option value="">选择记录类型</option>
+                    {% for v in listLogs %}
+                    <option value="{{v._id}}">{{v.name}}:{{v.value}}</option>
+                    {% endfor %}
+                </select>
+                <input type="text" class="form-control" name="name" id="nameNewTag" placeholder="名称" autocomplete="off" onchange="" value="">
+            </div>
+            <textarea name="value" rows="5" minlength="0" placeholder="输入值"></textarea>
+            <button type="submit">保存</button>
+        </form>
+    </div>
+    <button type="button"  data-bs-toggle="collapse" data-bs-target="#editList_{{d._id}} select.selectList.add" class="btn btn-outline-secondary btn-lg col-auto border-dashed"><i class="bi-plus-lg"></i></button>
+{% endmacro %}

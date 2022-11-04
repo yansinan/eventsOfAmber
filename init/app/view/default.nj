@@ -21,7 +21,8 @@
         <script type="module" src='/public/js/main.js'></script>
         {% from "components/TimerPicker.nj" import DateTimePicker%}
         {% from "components/Feeling.nj" import FeelingRadio%}
-        {% from "components/Tag.nj" import editMeta %}
+        {% from "components/EditMeta.nj" import editMeta %}
+        {% from "components/EditMeta.nj" import editListMetas %}
 
 
         {# flvplayer #}
