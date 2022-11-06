@@ -42,10 +42,10 @@ button.btnIcon .stateOn{
 form.editMeta{
     max-width:20rem;
 }
-form.editMeta .input-group.popEdit:not(.show){
+form.editMeta.fold .input-group.popEdit:not(.show){
     visibility: hidden;
 }
-form.editMeta .input-group.popEdit{
+form.editMeta.fold .input-group.popEdit{
     background-color: #ccc;
     /* color: white; */
     padding: 5px 10px;

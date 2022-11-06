@@ -2,33 +2,22 @@
 
 {% block top %}
 {# 顶部 #}
+{# 模板列表 #}
+{{manageTemplate(listTemplates,listLogs)}}
 {# 事件列表 #}
-<div class="row">
-    <ul>
-        {#  
-        {%for d in listTemplates%}
-        <li>
-        {{d.name}}{{"("+d.parent.name+")" if d.parent else ""}}:{{d.value}}
-        {{d.strDate}} {{d.strTime}}
-
-        </li>
-        {%endfor%}
-        #}
-        {{manageTemplate(listTemplates,listLogs)}}
-    </ul>
-    {# 添加元数据 #}
-    {% set domOption %}
-        <option value="">顶级:""</option>
-        {% for meta in listTypes %}
-        <option value="{{meta._id}}" {{ "selected" if (valueSelected==meta.value or valueSelected==meta._id) else "" }}>{{meta.name}}:{{meta.value}}</option>
-        {% endfor %}
-    {% endset %}
-    {{addMeta("Meta",domOption)}}
-
-    {# 添加标签||模板 #}
-    {# {{editMeta("Template",domOption)}} #}
+<!-- Button trigger modal -->
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAddMeta">
+    添加顶级Meta
+</button>
+{# 添加元数据 #}
+{% set domOption %}
+    <option value="">顶级:""</option>
+    {% for meta in listTypes %}
+    <option value="{{meta._id}}" {{ "selected" if (valueSelected==meta.value or valueSelected==meta._id) else "" }}>{{meta.name}}:{{meta.value}}</option>
+    {% endfor %}
+{% endset %}
+{{addMeta("Meta",domOption)}}
     
-</div>
 
 {% endblock %}
 
