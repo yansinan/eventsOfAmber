@@ -120,6 +120,44 @@ document.eChangeSelectListMetas=function(e){
 
 }
 
+// 创建气泡按钮
+document.funCreatePopperBn=function(idForm){
+    const $bn=document.querySelector(`#${idForm} .btnIcon`);
+    const $pop=document.querySelector(`#${idForm} .input-group.popEdit`);
+    // Pass the button, the tooltip, and some options, and Popper 
+    $bn.pop=Popper.createPopper($bn, $pop, {
+        placement: 'auto',
+        modifiers: [
+            {
+                name: 'offset',
+                options: {
+                    offset: [0, 8],
+                },
+            },
+        ],
+    });
+}
+
+// Button popover触发
+document.eClickBnPopover=function(strTarget){
+    const event=window.event;
+    const $t=event.currentTarget;
+    $t.classList.toggle('stateOn');
+
+    strTarget=$t.dataset.bsTarget;
+    $t.pop.update();
+    document.querySelector(strTarget).classList.toggle('show');
+}
+
+// Button collapse触发
+document.eClickBnCollapse=function(strTarget){
+    const event=window.event;
+    event.currentTarget.classList.toggle('stateOn');
+    // var bsCollapse = bootstrap.Collapse.getOrCreateInstance(event.currentTarget);
+    const $target=document.querySelector(strTarget);
+    // var bsCollapse = bootstrap.Collapse.getOrCreateInstance(event.currentTarget);
+    // $target.classList.toggle('show');
+}
 // 点选情绪量级
 document.eRadioFeeling = function(level){
     // document.ws && document.ws.command("getCollection",[bvid]);

@@ -2,9 +2,24 @@
 <button 
     type="button" 
     class="btn btn-lg col-auto btnIcon stateOn btn-outline-{{class}}" 
+    {# data-bs-toggle="collapse"  #}
+    data-bs-target="{{target}}"
+    onclick="eClickBnPopover()">
+    <i class="bi-{{listIcon[0]}} stateOn"></i>
+    <i class="bi-{{listIcon[1]}} stateOff"></i>
+
+    {# bi-plus-lg #}
+</button>
+{% endmacro %}
+
+
+{% macro buttonCollapse(class,target,listIcon) %}
+<button 
+    type="button" 
+    class="btn btn-lg col-auto btnIcon stateOn btn-outline-{{class}}" 
     data-bs-toggle="collapse" 
     data-bs-target="{{target}}"
-    onclick="event.currentTarget.classList.toggle('stateOn')">
+    onclick="eClickBnCollapse('{{target}}')">
     <i class="bi-{{listIcon[0]}} stateOn"></i>
     <i class="bi-{{listIcon[1]}} stateOff"></i>
 

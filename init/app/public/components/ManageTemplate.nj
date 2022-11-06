@@ -1,6 +1,6 @@
 {% from "components/EditMeta.nj" import editMeta %}
 {% from "components/EditMeta.nj" import editListMetas %}
-{% from "components/Button.nj" import buttonToggle %}
+{% from "components/Button.nj" import buttonCollapse %}
 {% from "components/Button.nj" import buttonIcon %}
 
 
@@ -19,12 +19,8 @@
                     {{template.name}}                    
                 </button>
                 #}
-                {# 编辑 #}
-                {# <button type="button"  data-bs-toggle="collapse" data-bs-target="#template_{{template._id}} .collapse.editTemplate" class="btn btn-outline-secondary btn-lg col-auto border-0"><i class="bi-pencil"></i></button> #}
-                {{buttonToggle("secondary border-0","#template_"+template._id+" .collapse.editTemplate",["pencil","chevron-up"])}}
-
-                {# 展开/收拢 #}
-                {# <button type="button"  data-bs-toggle="collapse" data-bs-target="#template_{{template._id}} .collapse.editTemplate" class="btn btn-outline-secondary btn-lg col-auto border-0"><i class="bi-chevron-up"></i></button> #}
+                {# 编辑/收拢 #}
+                {{buttonCollapse("secondary border-0","#template_"+template._id+" .editTemplate",["pencil","chevron-up"])}}
             </div>
 
         <div class="accordion-collapse collapse editTemplate" data-bs-parent="#accordionListTemplates">

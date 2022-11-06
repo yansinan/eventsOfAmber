@@ -15,10 +15,10 @@
         {# (false if model=="Meta" else true) #}
         {{selectParent(domOption, false)}}
         {# 编辑按钮 #}
-        {# <button type="button" class="btn btn-outline-secondary btn-lg col-auto border-dashed" data-bs-toggle="collapse" data-bs-target="#{{idForm}} .collapse"><i class="bi-plus-lg"></i></button> #}
-        {{buttonToggle("secondary border-dashed","#"+idForm+" .collapse",["pencil","chevron-up"])}}
+        {{buttonToggle("secondary border-dashed","#"+idForm+" .popEdit",["pencil","chevron-up"])}}
         {# 编辑表单 #}
-        <div class="input-group collapse">
+        <div class="input-group popEdit">
+            <div class="arrow" data-popper-arrow></div>
             <input type="text" class="form-control " name="name" placeholder="名称" autocomplete="off" onchange="" value="">
             <input type="text" class="form-control " name="value" placeholder="输入值" autocomplete="off" onchange="" value="">
 
@@ -38,7 +38,11 @@
         {# <input type="text" class="form-control" name="comment" placeholder="备注" aria-label="便于记录"> #}
     </div>
 </form>
-
+<script>
+    window.addEventListener('DOMContentLoaded', ()=>{
+        document.funCreatePopperBn("{{idForm}}");
+    }, false);
+</script>
 {% endmacro %}
 
 {# 添加元数据 #}
@@ -61,7 +65,7 @@
                     {% endif %}
                 {% endfor %}
             {% endset %}
-            {{editMeta("Log",domOption,"editMeta_"+metaElement._id,metaElement._id)}}
+            {{editMeta("Log",domOption,"editMeta"+loop.index0+"_"+metaElement._id,metaElement._id)}}
 
             {# 编辑 #}
             {# <button type="button"  data-bs-toggle="collapse" data-bs-target="#editList_{{d._id}} .collapse.selectList.add" class="btn btn-outline-secondary btn-lg col-auto border-dashed"><i class="bi-pencil"></i></button> #}

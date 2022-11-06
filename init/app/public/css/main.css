@@ -42,6 +42,53 @@ button.btnIcon .stateOn{
 form.editMeta{
     max-width:20rem;
 }
+form.editMeta .input-group.popEdit:not(.show){
+    visibility: hidden;
+}
+form.editMeta .input-group.popEdit{
+    background-color: #ccc;
+    /* color: white; */
+    padding: 5px 10px;
+    border-radius: 4px;
+    /* font-size: 13px; */
+    z-index: 1000;
+    position: absolute;
+}
+form.editMeta .input-group.popEdit>*{
+    background: inherit!important;
+    border-bottom: 2px solid #333;
+    border: 1px solid #333;
+}
+.popEdit .arrow,
+.popEdit .arrow::before {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+}
+.popEdit .arrow {
+  visibility: hidden;
+}
+.popEdit .arrow::before {
+    visibility: hidden;
+    content: '';
+    transform: rotate(45deg);
+}
+.popEdit.show .arrow::before {
+  visibility: visible;
+}
+.popEdit[data-popper-placement^='top'] > .arrow {
+  bottom: -4px;
+}
+.popEdit[data-popper-placement^='bottom'] > .arrow {
+  top: -4px;
+}
+.popEdit[data-popper-placement^='left'] > .arrow {
+  right: -4px;
+}
+.popEdit[data-popper-placement^='right'] > .arrow {
+  left: -4px;
+}
 form.editMeta .input-group>select.form-select{
     flex: 0 1 8rem;
 }
