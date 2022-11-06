@@ -16,6 +16,28 @@
 
 }
 
+/* 通用button */
+button.btnIcon i.stateOff,
+button.btnIcon.stateOn .stateOn{
+    display:block;
+}
+button.btnIcon.stateOn .stateOff,
+button.btnIcon .stateOn{
+    display:none;
+}
+
+
+.input-group.collapse:not(.show){
+    /* flex-basis: 0px; */
+    /* height:unset; */
+}
+.input-group.collapsing{
+    height:unset;
+    width:0px;
+    transition:none;
+    transition: width 1s ease;
+}
+
 /* Meta编辑卡片 */
 form.editMeta{
     max-width:20rem;

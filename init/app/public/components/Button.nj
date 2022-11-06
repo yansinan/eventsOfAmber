@@ -1,0 +1,22 @@
+{% macro buttonToggle(class,target,listIcon) %}
+<button 
+    type="button" 
+    class="btn btn-lg col-auto btnIcon stateOn btn-outline-{{class}}" 
+    data-bs-toggle="collapse" 
+    data-bs-target="{{target}}"
+    onclick="event.currentTarget.classList.toggle('stateOn')">
+    <i class="bi-{{listIcon[0]}} stateOn"></i>
+    <i class="bi-{{listIcon[1]}} stateOff"></i>
+
+    {# bi-plus-lg #}
+</button>
+{% endmacro %}
+
+{% macro buttonIcon(class,icon,clickFun) %}
+<button 
+    type="button" 
+    class="btn btn-lg col-auto btnIcon btn-outline-{{class}}" 
+    onclick="{{clickFun}}">
+    <i class="bi-{{icon}}"></i>
+</button>
+{% endmacro %}

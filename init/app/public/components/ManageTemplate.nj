@@ -1,5 +1,7 @@
 {% from "components/EditMeta.nj" import editMeta %}
 {% from "components/EditMeta.nj" import editListMetas %}
+{% from "components/Button.nj" import buttonToggle %}
+{% from "components/Button.nj" import buttonIcon %}
 
 
 {% macro manageTemplate(listTemplates,listLogs) %}
@@ -18,7 +20,9 @@
                 </button>
                 #}
                 {# 编辑 #}
-                <button type="button"  data-bs-toggle="collapse" data-bs-target="#template_{{template._id}} .collapse.editTemplate" class="btn btn-outline-secondary btn-lg col-auto border-0"><i class="bi-pencil"></i></button>
+                {# <button type="button"  data-bs-toggle="collapse" data-bs-target="#template_{{template._id}} .collapse.editTemplate" class="btn btn-outline-secondary btn-lg col-auto border-0"><i class="bi-pencil"></i></button> #}
+                {{buttonToggle("secondary border-0","#template_"+template._id+" .collapse.editTemplate",["pencil","chevron-up"])}}
+
                 {# 展开/收拢 #}
                 {# <button type="button"  data-bs-toggle="collapse" data-bs-target="#template_{{template._id}} .collapse.editTemplate" class="btn btn-outline-secondary btn-lg col-auto border-0"><i class="bi-chevron-up"></i></button> #}
             </div>
@@ -27,7 +31,8 @@
             {# 编辑list #}
             {{editListMetas(template,listLogs)}}
             {# 删除某条记录 #}
-            <button id="$bnRemoveEvnet" onclick="eBnRemoveEvent('{{d._id}}')" type="button" class="btn btn-outline-secondary btn-lg"><i class="bi-trash-fill"></i></button>
+            {# <button id="$bnRemoveEvnet" onclick="eBnRemoveEvent('{{d._id}}')" type="button" class="btn btn-outline-secondary btn-lg"><i class="bi-trash-fill"></i></button> #}
+            {{buttonIcon("secondary","trash-fill","eBnRemoveEvent('"+template._id+"')")}}
         </div>
     </div>
     {%endfor%}

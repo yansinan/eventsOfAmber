@@ -1,3 +1,6 @@
+{% from "components/Button.nj" import buttonToggle %}
+{% from "components/Button.nj" import buttonIcon %}
+
 {% macro selectParent(domOption,isDisabled) %}
     <select class="form-control form-select" name="parent" {{ "disabled" if isDisabled else "" }} aria-label="Default select example">
         {{domOption | safe}}
@@ -6,21 +9,27 @@
 
 
 {# 编辑元数据 #}
-{% macro editMeta(model,domOption,idForm) %}
+{% macro editMeta(model,domOption,idForm,idToDelete) %}
 <form class="editMeta" id={{idForm}} action="/add/{{model}}" method="post">
-    <div class="input-group mb-3">
+    <div class="input-group">
         {# (false if model=="Meta" else true) #}
         {{selectParent(domOption, false)}}
         {# 编辑按钮 #}
-        <button type="button" class="btn btn-outline-secondary btn-lg col-auto border-dashed" data-bs-toggle="collapse" data-bs-target="#{{idForm}} .collapse"><i class="bi-plus-lg"></i></button>
+        {# <button type="button" class="btn btn-outline-secondary btn-lg col-auto border-dashed" data-bs-toggle="collapse" data-bs-target="#{{idForm}} .collapse"><i class="bi-plus-lg"></i></button> #}
+        {{buttonToggle("secondary border-dashed","#"+idForm+" .collapse",["pencil","chevron-up"])}}
         {# 编辑表单 #}
-        <div class="input-group mb-3 collapse">
+        <div class="input-group collapse">
             <input type="text" class="form-control " name="name" placeholder="名称" autocomplete="off" onchange="" value="">
             <input type="text" class="form-control " name="value" placeholder="输入值" autocomplete="off" onchange="" value="">
 
             {# <textarea name="value" rows="1" minlength="0" placeholder="输入值"></textarea> #}
-            <button class="btn btn-outline-secondary" type="submit">保存</button>
+            <button class="btn btn-outline-secondary" type="submit"><i class="bi-save"></i></button>
         </div>
+        {% if idToDelete %}
+            {# 删除某条记录 #}
+            {{buttonIcon("secondary","trash-fill","eBnRemoveEvent('"+idToDelete+"')")}}
+
+        {% endif %}
         {# <input type="text" class="" name="parent" id="typeNewTag" autocomplete="off" onchange="" value=""> #}
         {# <label class="btn btn-outline-danger" for="typeNewTag">类型</label> #}
         {# <input type="text" class="form-control" name="value" id="valueNewTag" placeholder="值" autocomplete="off" onchange="" value=""> #}
@@ -29,6 +38,7 @@
         {# <input type="text" class="form-control" name="comment" placeholder="备注" aria-label="便于记录"> #}
     </div>
 </form>
+
 {% endmacro %}
 
 {# 添加元数据 #}
@@ -51,7 +61,8 @@
                     {% endif %}
                 {% endfor %}
             {% endset %}
-            {{editMeta("Log",domOption,"editMeta_"+metaElement._id)}}
+            {{editMeta("Log",domOption,"editMeta_"+metaElement._id,metaElement._id)}}
+
             {# 编辑 #}
             {# <button type="button"  data-bs-toggle="collapse" data-bs-target="#editList_{{d._id}} .collapse.selectList.add" class="btn btn-outline-secondary btn-lg col-auto border-dashed"><i class="bi-pencil"></i></button> #}
             {# 保存按钮 #}
