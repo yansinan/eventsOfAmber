@@ -23,7 +23,8 @@
         <option value="{{meta._id}}" {{ "selected" if (valueSelected==meta.value or valueSelected==meta._id) else "" }}>{{meta.name}}:{{meta.value}}</option>
         {% endfor %}
     {% endset %}
-    {{editMeta("Meta",domOption)}}
+    {{addMeta("Meta",domOption)}}
+
     {# 添加标签||模板 #}
     {# {{editMeta("Template",domOption)}} #}
     

@@ -22,6 +22,8 @@
         {% from "components/TimerPicker.nj" import DateTimePicker%}
         {% from "components/Feeling.nj" import FeelingRadio%}
         {% from "components/EditMeta.nj" import editMeta %}
+        {% from "components/EditMeta.nj" import addMeta %}
+
         {% from "components/EditMeta.nj" import editListMetas %}
 
         {# 模板列表，管理编辑 #}
