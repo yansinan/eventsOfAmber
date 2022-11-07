@@ -9,15 +9,9 @@
 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAddMeta">
     添加顶级Meta
 </button>
-{# 添加元数据 #}
-{% set domOption %}
-    <option value="">顶级:""</option>
-    {% for meta in listTypes %}
-    <option value="{{meta._id}}" {{ "selected" if (valueSelected==meta.value or valueSelected==meta._id) else "" }}>{{meta.name}}:{{meta.value}}</option>
-    {% endfor %}
-{% endset %}
-{{addMeta("Meta",domOption)}}
-    
+{# 添加元数据的modal #}
+{{addMeta("/meta/add/meta",listTypes)}}
+
 
 {% endblock %}
 

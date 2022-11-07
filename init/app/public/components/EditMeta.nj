@@ -1,33 +1,34 @@
 {% from "components/Button.nj" import buttonToggle %}
 {% from "components/Button.nj" import buttonIcon %}
 
-{% macro selectParent(domOption,isDisabled) %}
-    <select class="form-control form-select" name="parent" {{ "disabled" if isDisabled else "" }} aria-label="Default select example">
+{% macro selectParent(idMeta,domOption,isDisabled) %}
+    <select class="form-control form-select" name="parent" {{ "disabled" if isDisabled else "" }} onchange="eChangeSelctParent(event)" data-id-meta="{{idMeta}}">
         {{domOption | safe}}
     </select>
 {% endmacro %}
 
 
 {# 编辑元数据 #}
-{% macro editMeta(model,domOption,idForm,idToDelete,isUnfold) %}
-<form class="editMeta {{'' if isUnfold else 'fold'}}" id={{idForm}} action="/add/{{model}}" method="post">
+{% macro editMeta(api,domOption,idForm,meta,isUnfold) %}
+<form class="editMeta {{'' if isUnfold else 'fold'}}" id={{idForm}} action="/api{{api}}" onsubmit="eSubmitEditMeta(event)" method="post">
     <div class="input-group">
         {# (false if model=="Meta" else true) #}
-        {{selectParent(domOption, false)}}
+        {{selectParent(meta._id,domOption, false)}}
         {# 编辑按钮 #}
         {{buttonToggle("secondary border-dashed","#"+idForm+" .popEdit",["pencil","chevron-up"])}}
         {# 编辑表单 #}
         <div class="input-group popEdit">
             <div class="arrow" data-popper-arrow></div>
-            <input type="text" class="form-control " name="name" placeholder="名称" autocomplete="off" onchange="" value="">
-            <input type="text" class="form-control " name="value" placeholder="输入值" autocomplete="off" onchange="" value="">
+            <input type="hidden" name="_id" value="{{meta._id}}">
+            <input type="text" class="form-control " name="name" placeholder="名称" autocomplete="off" onchange="" value="{{meta.name}}">
+            <input type="text" class="form-control " name="value" placeholder="输入值" autocomplete="off" onchange="" value="{{meta.value}}">
 
             {# <textarea name="value" rows="1" minlength="0" placeholder="输入值"></textarea> #}
-            <button class="btn btn-outline-secondary" type="submit"><i class="bi-save"></i></button>
+            <button class="btn btn-outline-secondary" type="button" onclick="eSubmitEditMeta(event)"><i class="bi-save"></i></button>
         </div>
-        {% if idToDelete %}
+        {% if meta._id %}
             {# 删除某条记录 #}
-            {{buttonIcon("secondary","trash-fill","eBnRemoveEvent('"+idToDelete+"')")}}
+            {{buttonIcon("secondary","trash-fill","eBnRemoveEvent('"+meta._id+"')")}}
 
         {% endif %}
         {# <input type="text" class="" name="parent" id="typeNewTag" autocomplete="off" onchange="" value=""> #}
@@ -48,17 +49,23 @@
 {% endmacro %}
 
 {# 添加元数据 #}
-{% macro addMeta(model,domOption) %}
+{% macro addMeta(api,listSelection) %}
 <!-- Modal -->
 <div class="modal fade" id="modalAddMeta" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modalAddMetaLabel" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="modalAddMetaLabel">添加{{model}}</h5>
+        <h5 class="modal-title" id="modalAddMetaLabel">添加{{api}}</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        {{editMeta(model,domOption,"editMeta_add_top",false,true)}}
+        {% set domOption %}
+            <option value="">顶级:""</option>
+            {% for meta in listSelection %}
+            <option value="{{meta._id}}" {{ "selected" if (valueSelected==meta.value or valueSelected==meta._id) else "" }}>{{meta.name}}:{{meta.value}}</option>
+            {% endfor %}
+        {% endset %}
+        {{editMeta(api,domOption,"editMeta_add_top",false,true)}}
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
@@ -67,8 +74,6 @@
     </div>
   </div>
 </div>
-<label></label>
-
 {% endmacro %}
 
 {# 编辑list #}
@@ -77,14 +82,16 @@
     <div id="editList_{{d._id}}" class="row gx-2 editList">
         {# 已有的list #}
         {% for metaElement in d.list %}
+            <h6>{{metaElement.name}}:</h6>
             {% set domOption %}
                 {% for log in listLogs %}
                     {% if log.parent.value=="Log" %}
-                    <option value="{{log._id}}" {{ "selected" if (log._id == metaElement._id) else "" }}>{{log.name}}:{{log.value}}</option>
+                    <option value="{{log._id}}" {{ "selected" if (log._id == metaElement.parent) else "" }}>{{log.name}}:{{log.value}}</option>
                     {% endif %}
                 {% endfor %}
             {% endset %}
-            {{editMeta("Log",domOption,"editMeta"+loop.index0+"_"+metaElement._id,metaElement._id)}}
+            {% set idForm= "editMeta"+loop.index0+"_"+metaElement._id %}
+            {{editMeta("/template/setlist/"+d._id+"/"+metaElement._id,domOption,idForm,metaElement)}}
 
             {# 编辑 #}
             {# <button type="button"  data-bs-toggle="collapse" data-bs-target="#editList_{{d._id}} .collapse.selectList.add" class="btn btn-outline-secondary btn-lg col-auto border-dashed"><i class="bi-pencil"></i></button> #}
@@ -101,9 +108,14 @@
                 <option value="{{log._id}}">{{log.name}}:{{log.value}}</option>
                 {% endfor %}
             {% endset %}
-            {{editMeta(model,domOption,"editMeta_"+d._id+"_add_log")}}
+            
+            {% set idForm= "editMeta_"+d._id+"_add_log" %}
+            {{editMeta("/template/addlist/"+d._id,domOption,idForm,false)}}
         </div>
     </div>
     {# 添加按钮 #}
     <button type="button"  data-bs-toggle="collapse" data-bs-target="#editList_{{d._id}} .collapse.selectList.add" class="btn btn-outline-secondary btn-lg col-auto border-dashed"><i class="bi-plus-lg"></i></button>
+    <script>
+        document.querySelector("#{{idForm}}").addEventListener("META_SET_COMPLETE",document.eCompleteTemplateAddList);
+    </script>
 {% endmacro %}

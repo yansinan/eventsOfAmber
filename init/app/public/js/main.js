@@ -1,22 +1,17 @@
-// 点击播放视频
-document.eBnRemoveEvent = function(id){
+// const net=include() ("./net.js")
+import {net, getFormParent,funGetFormData, funGetFormDataById } from './net.mjs';
+// 点击删除
+document.eBnRemoveEvent = async function(id){
     // document.ws && document.ws.command("getCollection",[bvid]);
-    fetch(new Request(`/events/remove/${id}`)).then(response => {
-        return response.text();
-    }).then(res => {
-        // 在这个then里面我们能拿到最终的数据
-        let objData=JSON.parse(res);
-        if(objData.status==200){
-            console.log("res::",objData);
-            debugger;
-            // {# 播放器跳转 #}
-            window.location=window.location;
-            // let domToAppend=document.createRange().createContextualFragment(objData.dom);
-            // 替换dom
-            // let $serachResult=window.$serachResult;
-            // $serachResult.replaceChildren(domToAppend)
-        }
-    })
+    let res=await net.get(`/api/meta/remove/${id}`)
+    if(res.status==200){
+        // {# 播放器跳转 #}
+        window.location=window.location;
+        // let domToAppend=document.createRange().createContextualFragment(objData.dom);
+        // 替换dom
+        // let $serachResult=window.$serachResult;
+        // $serachResult.replaceChildren(domToAppend)
+    }
 }
 // // 获取日期&时间
 // document.funGetDateTime=function($container){
@@ -31,101 +26,94 @@ document.eBnRemoveEvent = function(id){
 //     return new Date(date+" "+time);
 // }
 
-// 查找控件的父级form
-document.getFormParent=function($t){
-    let $parent=$t.parentNode;
-    let $formParent=false;
-    while($parent){
-        if($parent.nodeName=="FORM"){
-            // debugger
-            $formParent=$parent;
-            break; 
-        }
-        $parent=$parent.parentNode;
-    }
-    return $formParent;
-}
-// 通过表单获取
-document.funGetForm=function(strNameForm){
-    const $form = document.getElementById(strNameForm);
-    var formData = new FormData($form)
-    const objData={}
-    for(var pair of formData.entries()) {
-        console.log(pair[0]+ ', '+ pair[1]);
-        objData[pair[0]]=pair[1];
-    }
-    // 添加日期时间信息
-    // formData.append("date",document.funGetDateTime())
-    debugger;
-    return objData;
-}
-// 创建meta表单有更新
-document.eChangeForm=function(idForm){
-    const $target=window.event.currentTarget;
-    const $form=document.getFormParent($target);
-    // debugger;
-    idForm= idForm || ($form && $form.id);
-    if(!idForm)debugger;
-    let data=document.funGetForm(idForm);
-    data.dateTime=data.date+" "+data.time;
-    data._id=idForm;
-    return data;
-}
 
-// 编辑meta.list(增删)
-function updateListMetas(idMetaOwner,data){
-    fetch(new Request(`/update/${idMetaOwner}`),{
-        method: 'post',
-        body: JSON.stringify(data),
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    }).then(response => {
-        return response.text();
-    }).then(res => {
-        // 在这个then里面我们能拿到最终的数据
-        let objData=JSON.parse(res);
-        if(objData.status==200){
-            console.log("res::",objData);
-            // let domToAppend=document.createRange().createContextualFragment(objData.dom);
-            // 替换dom
-            // let $serachResult=window.$serachResult;
-            // $serachResult.replaceChildren(domToAppend)
-        }
-    })
-}
-document.eChangeSelectListMetas=function(e){
+
+
+
+// 选择parent列表项,
+document.eChangeSelctParent=function(e){
     const $t=e.currentTarget;
-    const idSelected=$t.value;
-    if(!idSelected)return;
-    // 组装list的变化
-    const idx=$t.dataset.idx || -1;
-    const idMetaOwner=$t.dataset.idMeta;
-    let data={};
-    // 新增
-    if(!idx || idx==-1){
-        data={
-            $push:{"list":idSelected},
-        }
-    }else{
-        // 修改
-        data={
-            $set:{
-                ["list."+idx]:idSelected,
-            }
-        }
-    }
-    debugger;
-    updateListMetas(idMetaOwner,data)
+    const idSelected=$t && $t.value;
+    if(!idSelected)debugger
+    // 根据idMeta判断是否为新增
+    const isNew=$t.dataset.idMeta ? true :false;
+    if(isNew){ //新增list
 
+    }else{ //编辑list
+
+    }
+    // 展开
+    // document.createPopover($ref,$pop);
+    // $bn.pop.state.elements.popper
+
+}
+
+// // 选择list中的某一项的parent时触发，判断时新增或修改；
+// document.eChangeSelectListMetas=function(e){
+//     const $t=e.currentTarget;
+//     const idSelected=$t.value;
+//     if(!idSelected)return;
+//     // 组装list的变化
+//     const idx=$t.dataset.idx || -1;
+//     const idMetaOwner=$t.dataset.idMeta;
+//     let data={};
+//     // 新增
+//     if(!idx || idx==-1){
+//         data={
+//             $push:{"list":idSelected},
+//         }
+//     }else{
+//         // 修改
+//         data={
+//             $set:{
+//                 ["list."+idx]:idSelected,
+//             }
+//         }
+//     }
+//     debugger;
+// 编辑meta.list(增删)
+//      let res=await net.post(`/api/meta/update/${idMetaOwner}`,data)
+// }
+
+// editMeta表达提交
+document.eSubmitEditMeta=async function(e){
+    const $form=e.currentTarget.form;
+    const api=$form.action;
+    // 获取数据
+    let data=funGetFormData($form);
+    let idForm=$form.id || false;
+    // data.dateTime=data.date+" "+data.time;
+    // data._id=idForm;
+    let res=false;
+    console.log(`[eSubmitEditMeta][api=${api}],`,data)
+    res=await net.post(api,data)
+    console.log(`[eSubmitEditMeta][api=${api}],`,res)
+    $form.dispatchEvent(new CustomEvent("META_SET_COMPLETE",{detail:res}));
+    // debugger;
+    // // 新增
+    // if(idForm){
+    //     console.log(`[eSubmitEditMeta][api=${api}],`,data)
+    //     res=await net.post(api,data)
+    //     $form.dispatchEvent(new CustomEvent("META_SET_COMPLETE",res));
+    //     debugger;
+    // }else{ // 编辑
+    //     res=await net.post(api,data)
+    //     debugger;
+    // }
+    
+    e.preventDefault();
+    return false;
+}
+// 给list添加meta成功
+document.eCompleteTemplateAddList=function(e){
+    let res=e;
+    debugger;
 }
 
 // 创建气泡按钮
-document.funCreatePopperBn=function(idForm){
-    const $bn=document.querySelector(`#${idForm} .btnIcon`);
-    const $pop=document.querySelector(`#${idForm} .input-group.popEdit`);
+document.createPopover=function($ref,$pop){
     // Pass the button, the tooltip, and some options, and Popper 
-    $bn.pop=Popper.createPopper($bn, $pop, {
+    $ref.pop=Popper.createPopper($ref, $pop, {
         placement: 'auto',
         modifiers: [
             {
@@ -136,18 +124,33 @@ document.funCreatePopperBn=function(idForm){
             },
         ],
     });
+    // 添加开关动作
+    $ref.pop.toggle=function(){
+        $ref.pop.update();
+        $ref.pop.state.elements.popper.classList.toggle('show');
+    }
+    $ref.popToggle=function(){
+        $ref.classList.toggle('stateOn');
+        $ref.pop && $ref.pop.toggle && $ref.pop.toggle();
+    } 
+    // $ref.pop.state.elements.popper
+}
+document.funCreatePopperBn=function(idForm){
+    const $ref=document.querySelector(`#${idForm} .btnIcon`);
+    const $pop=document.querySelector(`#${idForm} .input-group.popEdit`);
+    document.createPopover($ref,$pop);
 }
 
-// Button popover触发
-document.eClickBnPopover=function(strTarget){
-    const event=window.event;
-    const $t=event.currentTarget;
-    $t.classList.toggle('stateOn');
-
-    strTarget=$t.dataset.bsTarget;
-    $t.pop.update();
-    document.querySelector(strTarget).classList.toggle('show');
-}
+// // Button popover触发
+// document.eClickBnPopover=function(strTarget){
+//     const event=window.event;
+//     const $t=event.currentTarget;
+//     $t.classList.toggle('stateOn');
+//     $t.pop && $t.pop.toggle && $t.pop.toggle();
+//     // strTarget=$t.dataset.bsTarget;
+//     // $t.pop.update();
+//     // document.querySelector(strTarget).classList.toggle('show');
+// }
 
 // Button collapse触发
 document.eClickBnCollapse=function(strTarget){
@@ -164,28 +167,17 @@ document.eRadioFeeling = function(level){
     // let target=window.event.currentTarget;
     // let id=target.id;
     // level
-    // let data=document.funGetForm("newFeeling");
-    let data=document.eChangeForm();
+    
+    // 读取父级表单的数据更新
+    const $target=window.event.currentTarget;
+    const $form=getFormParent($target);
+
+    let data=funGetFormData($form);
+    data.dateTime=data.date+" "+data.time;
+    data._id=idForm;
+    // let data=document.eChangeForm();
+    let res=net.post(`/api/events/add/${data._id}`,data)
     debugger;
-    fetch(new Request(`/events/add/${data._id}`),{
-        method: 'post',
-        body: JSON.stringify(data),
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    }).then(response => {
-        return response.text();
-    }).then(res => {
-        // 在这个then里面我们能拿到最终的数据
-        let objData=JSON.parse(res);
-        if(objData.status==200){
-            console.log("res::",objData);
-            // let domToAppend=document.createRange().createContextualFragment(objData.dom);
-            // 替换dom
-            // let $serachResult=window.$serachResult;
-            // $serachResult.replaceChildren(domToAppend)
-        }
-    })
 }
 
 // // 定时器实时更新时间

@@ -4,7 +4,7 @@
     class="btn btn-lg col-auto btnIcon stateOn btn-outline-{{class}}" 
     {# data-bs-toggle="collapse"  #}
     data-bs-target="{{target}}"
-    onclick="eClickBnPopover()">
+    onclick="event.currentTarget.popToggle()">
     <i class="bi-{{listIcon[0]}} stateOn"></i>
     <i class="bi-{{listIcon[1]}} stateOff"></i>
 
