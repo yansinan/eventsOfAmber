@@ -54,7 +54,18 @@ const net={
         })
     },
 }
-
+// // 获取日期&时间
+// document.funGetDateTime=function($container){
+//     if(!$container || !$container.querySelector)debugger;
+//     $container=$container || document;
+//     let $date=$container.querySelector(".dateTimePicker input.date") // || window.dateNewEvent
+//     let $time=$container.querySelector(".dateTimePicker input.time") // || window.timeNewEvent
+//     if(!$date || !$time)debugger;
+//     debugger;
+//     let date=$date.value || false;
+//     let time=$time.value || false;
+//     return new Date(date+" "+time);
+// }
 
 // 通过表单获取
 function funGetFormData($form){
@@ -70,7 +81,7 @@ function funGetFormData($form){
     }
     // 添加日期时间信息
     // formData.append("date",document.funGetDateTime())
-    debugger;
+    // debugger;
     return objData;
 }
 function funGetFormDataById(strNameForm){

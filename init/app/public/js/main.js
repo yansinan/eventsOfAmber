@@ -1,5 +1,8 @@
 // const net=include() ("./net.js")
 import {net, getFormParent,funGetFormData, funGetFormDataById } from './net.mjs';
+import {popover,collapse} from './interactive.mjs';
+document.popover=popover;
+document.collapse=collapse;
 // 点击删除
 document.eBnRemoveEvent = async function(id){
     // document.ws && document.ws.command("getCollection",[bvid]);
@@ -13,22 +16,6 @@ document.eBnRemoveEvent = async function(id){
         // $serachResult.replaceChildren(domToAppend)
     }
 }
-// // 获取日期&时间
-// document.funGetDateTime=function($container){
-//     if(!$container || !$container.querySelector)debugger;
-//     $container=$container || document;
-//     let $date=$container.querySelector(".dateTimePicker input.date") // || window.dateNewEvent
-//     let $time=$container.querySelector(".dateTimePicker input.time") // || window.timeNewEvent
-//     if(!$date || !$time)debugger;
-//     debugger;
-//     let date=$date.value || false;
-//     let time=$time.value || false;
-//     return new Date(date+" "+time);
-// }
-
-
-
-
 
 // 选择parent列表项,
 document.eChangeSelctParent=function(e){
@@ -110,57 +97,6 @@ document.eCompleteTemplateAddList=function(e){
     debugger;
 }
 
-// 创建气泡按钮
-document.createPopover=function($ref,$pop){
-    // Pass the button, the tooltip, and some options, and Popper 
-    $ref.pop=Popper.createPopper($ref, $pop, {
-        placement: 'auto',
-        modifiers: [
-            {
-                name: 'offset',
-                options: {
-                    offset: [0, 8],
-                },
-            },
-        ],
-    });
-    // 添加开关动作
-    $ref.pop.toggle=function(){
-        $ref.pop.update();
-        $ref.pop.state.elements.popper.classList.toggle('show');
-    }
-    $ref.popToggle=function(){
-        $ref.classList.toggle('stateOn');
-        $ref.pop && $ref.pop.toggle && $ref.pop.toggle();
-    } 
-    // $ref.pop.state.elements.popper
-}
-document.funCreatePopperBn=function(idForm){
-    const $ref=document.querySelector(`#${idForm} .btnIcon`);
-    const $pop=document.querySelector(`#${idForm} .input-group.popEdit`);
-    document.createPopover($ref,$pop);
-}
-
-// // Button popover触发
-// document.eClickBnPopover=function(strTarget){
-//     const event=window.event;
-//     const $t=event.currentTarget;
-//     $t.classList.toggle('stateOn');
-//     $t.pop && $t.pop.toggle && $t.pop.toggle();
-//     // strTarget=$t.dataset.bsTarget;
-//     // $t.pop.update();
-//     // document.querySelector(strTarget).classList.toggle('show');
-// }
-
-// Button collapse触发
-document.eClickBnCollapse=function(strTarget){
-    const event=window.event;
-    event.currentTarget.classList.toggle('stateOn');
-    // var bsCollapse = bootstrap.Collapse.getOrCreateInstance(event.currentTarget);
-    const $target=document.querySelector(strTarget);
-    // var bsCollapse = bootstrap.Collapse.getOrCreateInstance(event.currentTarget);
-    // $target.classList.toggle('show');
-}
 // 点选情绪量级
 document.eRadioFeeling = function(level){
     // document.ws && document.ws.command("getCollection",[bvid]);

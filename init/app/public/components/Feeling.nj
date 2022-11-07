@@ -1,3 +1,5 @@
+{% from "./TimerPicker.nj" import DateTimePicker%}
+
 {% macro FeelingRadio(strDateNow,strTimeNow) %}
     <div class="input-group feeling">
         <input type="radio" class="btn-check" name="feeling" id="feeling0" autocomplete="off" onchange="eRadioFeeling(0)" value="0">
@@ -11,6 +13,18 @@
         <input type="radio" class="btn-check" name="feeling" id="feeling4" autocomplete="off" onchange="eRadioFeeling(4)" value="4">
         <label class="btn btn-outline-success" for="feeling4"><i class="bi-emoji-laughing-fill"></i></label>
         {# 备注 #}
-        <input type="text" class="form-control" name="comment" placeholder="备注" aria-label="便于记录">
+        {# <input type="text" class="form-control" name="comment" placeholder="备注" aria-label="便于记录"> #}
     </div>
+{% endmacro %}
+
+{% macro Feeling(log,strDateNow,strTimeNow) %}
+    <form id="newFeeling" class="row event feeling">
+        <div class="dateTimePicker">
+            {# <div>{{log.name}}</div> #}
+            {{DateTimePicker(log.name,strDateNow,strTimeNow)}}
+        </div>
+        <div class="feeling">
+            {{FeelingRadio(data)}}
+        </div>
+    </form>
 {% endmacro %}

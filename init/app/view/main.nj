@@ -26,11 +26,14 @@
             </button>
 
             <div class="accordion-collapse collapse createEvent {{"show" if loop.index==1 else ""}}" data-bs-parent="#accordionNewData">
-                <form id="newFeeling">
-                {{DateTimePicker(strDateNow,strTimeNow)}}
-
-                {{FeelingRadio(data)}}
-                </form>
+                {% for ele in template.list %}
+                    {% if ele.parent.value=="Feeling" %}
+                        {{Feeling(ele,strDateNow,strTimeNow)}}
+                    {% endif %}
+                    {% if ele.parent.value=="comment" %}
+                        {{Comment(ele,strDateNow,strTimeNow)}}
+                    {% endif %}
+                {% endfor %}
             </div>
         </div>
         {%endfor%}

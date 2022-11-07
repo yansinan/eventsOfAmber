@@ -42,7 +42,7 @@
 {% if not isUnfold %}
 <script>
     window.addEventListener('DOMContentLoaded', ()=>{
-        document.funCreatePopperBn("{{idForm}}");
+        document.popover.funCreatePopperByFormID("{{idForm}}");
     }, false);
 </script>
 {% endif %}
@@ -86,7 +86,7 @@
             {% set domOption %}
                 {% for log in listLogs %}
                     {% if log.parent.value=="Log" %}
-                    <option value="{{log._id}}" {{ "selected" if (log._id == metaElement.parent) else "" }}>{{log.name}}:{{log.value}}</option>
+                    <option value="{{log._id}}" {{ "selected" if (log._id == metaElement.parent._id) else "" }}>{{log.name}}:{{log.value}}</option>
                     {% endif %}
                 {% endfor %}
             {% endset %}

@@ -1,18 +1,47 @@
-.row.date{
+/* .row.date{
     display: flex;
     flex-wrap: nowrap;
+} */
+.createEvent .event{
+  margin-bottom: 1rem;
+}
+.dateTimePicker{
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  justify-content: stretch;
+  align-items: stretch;
+  height: 100%;
+}
+.dateTimePicker .label{
+  flex: 1;
+  display: flex;
+  justify-content: space-evenly;
 }
 
-.feeling{
-    display: flex;
-    flex-wrap: nowrap;
+
+form.feeling{
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;  
+  justify-content: stretch;
+  align-items: stretch;
+  height: 100%;
 }
-.feeling label{
-    font-size:5rem;
+form.feeling .dateTimePicker{
+  flex: 1 1 3rem;
+}
+form.feeling .feeling{
+  display: flex;
+  flex-wrap: nowrap;
+  flex: 1 1 80%;
+}
+form.feeling .feeling label{
+    font-size:4rem;
     border: 0px;
     flex: 1;
 }
-.feeling input{
+form.feeling .feeling input{
 
 }
 
