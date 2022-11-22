@@ -28,10 +28,10 @@
             <div class="accordion-collapse collapse createEvent {{"show" if loop.index==1 else ""}}" data-bs-parent="#accordionNewData">
                 {% for ele in template.list %}
                     {% if ele.parent.value=="Feeling" %}
-                        {{Feeling(ele,strDateNow,strTimeNow)}}
+                        {{Feeling(ele,objDateTimeNow,false)}}
                     {% endif %}
                     {% if ele.parent.value=="comment" %}
-                        {{Comment(ele,strDateNow,strTimeNow)}}
+                        {{Comment(ele,objDateTimeNow,false)}}
                     {% endif %}
                 {% endfor %}
             </div>

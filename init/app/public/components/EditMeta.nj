@@ -2,7 +2,7 @@
 {% from "components/Button.nj" import buttonIcon %}
 
 {% macro selectParent(idMeta,domOption,isDisabled) %}
-    <select class="form-control form-select" name="parent" {{ "disabled" if isDisabled else "" }} onchange="eChangeSelctParent(event)" data-id-meta="{{idMeta}}">
+    <select class="form-control form-select" name="parent" {{ "disabled" if isDisabled else "" }} onchange="editMeta.eChangeSelctParent(event)" data-id-meta="{{idMeta}}">
         {{domOption | safe}}
     </select>
 {% endmacro %}
@@ -10,7 +10,7 @@
 
 {# 编辑元数据 #}
 {% macro editMeta(api,domOption,idForm,meta,isUnfold) %}
-<form class="editMeta {{'' if isUnfold else 'fold'}}" id={{idForm}} action="/api{{api}}" onsubmit="eSubmitEditMeta(event)" method="post">
+<form class="editMeta {{'' if isUnfold else 'fold'}}" id={{idForm}} action="/api{{api}}" onsubmit="editMeta.eSubmitEditMeta(event)" method="post">
     <div class="input-group">
         {# (false if model=="Meta" else true) #}
         {{selectParent(meta._id,domOption, false)}}
@@ -24,11 +24,11 @@
             <input type="text" class="form-control " name="value" placeholder="输入值" autocomplete="off" onchange="" value="{{meta.value}}">
 
             {# <textarea name="value" rows="1" minlength="0" placeholder="输入值"></textarea> #}
-            <button class="btn btn-outline-secondary" type="button" onclick="eSubmitEditMeta(event)"><i class="bi-save"></i></button>
+            <button class="btn btn-outline-secondary" type="button" onclick="editMeta.eSubmitEditMeta(event)"><i class="bi-save"></i></button>
         </div>
         {% if meta._id %}
             {# 删除某条记录 #}
-            {{buttonIcon("secondary","trash-fill","eBnRemoveEvent('"+meta._id+"')")}}
+            {{buttonIcon("secondary","trash-fill","editMeta.eBnRemoveEvent('"+meta._id+"')")}}
 
         {% endif %}
         {# <input type="text" class="" name="parent" id="typeNewTag" autocomplete="off" onchange="" value=""> #}
@@ -116,6 +116,8 @@
     {# 添加按钮 #}
     <button type="button"  data-bs-toggle="collapse" data-bs-target="#editList_{{d._id}} .collapse.selectList.add" class="btn btn-outline-secondary btn-lg col-auto border-dashed"><i class="bi-plus-lg"></i></button>
     <script>
-        document.querySelector("#{{idForm}}").addEventListener("META_SET_COMPLETE",document.eCompleteTemplateAddList);
+        window.addEventListener('DOMContentLoaded', ()=>{
+            document.querySelector("#{{idForm}}").addEventListener("META_SET_COMPLETE",document.editMeta.eCompleteTemplateAddList);
+        }, false);
     </script>
 {% endmacro %}

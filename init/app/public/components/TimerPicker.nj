@@ -30,11 +30,14 @@
     <blank></blank>
 {% endmacro %}
 
-{% macro DateTimePicker(strName,strDateNow,strTimeNow) %}
+{% macro DateTimePicker(strName,objDateTimeNow,dataLog) %}
     <div id="$addDate" class="date dateTimePicker">
         {# <label for="timeEvent">Choose time: </label> #}
         <div class="label">{{strName}}</div>
-        <input class="time" name="time" id="timeNewEvent" type="time" value="{{strTimeNow}}" />
-        <input class="date" name="date" id="dateNewEvent" type="date" value="{{strDateNow}}" />
+        <input class="time" name="time" id="timeNewEvent" type="time" value="{{metaLog.strTime if dataLog else objDateTimeNow.strTimeNow}}" />
+        <input class="date" name="date" id="dateNewEvent" type="date" value="{{metaLog.strDate if dataLog else objDateTimeNow.strDateNow}}" />
     </div>
+    <script>
+
+    </script>
 {% endmacro %}

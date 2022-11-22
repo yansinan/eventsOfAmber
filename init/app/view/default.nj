@@ -20,12 +20,10 @@
         var vConsole = new window.VConsole();
         </script>
         <script type="module" src='/public/js/main.js'></script>
-        {% from "components/TimerPicker.nj" import DateTimePicker%}
-        {% from "components/Feeling.nj" import FeelingRadio%}
-        {% from "components/EditMeta.nj" import editMeta %}
-        {% from "components/EditMeta.nj" import addMeta %}
-
-        {% from "components/EditMeta.nj" import editListMetas %}
+        {% from "components/TimerPicker.nj" import DateTimePicker %}
+        {% from "components/Feeling.nj" import FeelingRadio,Feeling %}
+        {% from "components/Comment.nj" import Comment %}
+        {% from "components/EditMeta.nj" import editMeta,addMeta,editListMetas %}
 
         {# 模板列表，管理编辑 #}
         {% from "components/ManageTemplate.nj" import manageTemplate %}

@@ -13,8 +13,10 @@ class HomeController extends Controller {
       player:{
         // src:"/api/video/"+bvid+"?p="+p+"&qn=16",
       },
-      strDateNow:moment().format("YYYY-MM-DD"),
-      strTimeNow:moment().format("HH:mm"),
+      objDateTimeNow:{
+        strDateNow:moment().format("YYYY-MM-DD"),
+        strTimeNow:moment().format("HH:mm"),
+      }
     }
     
     // 读取收藏的专辑

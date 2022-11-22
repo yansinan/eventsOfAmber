@@ -1,8 +1,8 @@
 {% from "./TimerPicker.nj" import DateTimePicker%}
 
-{% macro Comment(log,strDateNow,strTimeNow) %}
+{% macro Comment(log,objDateTimeNow,dataLog) %}
 <form class="row event comment">
     {# 备注 #}
-    <input type="text" class="form-control" name="comment" placeholder="{{log.name}}" aria-label="便于记录" value="">
+    <input type="text" class="form-control" name="comment" placeholder="{{log.name}}" aria-label="便于记录" value="{{dataLog.value if dataLog else ''}}">
 </form>
 {% endmacro %}
