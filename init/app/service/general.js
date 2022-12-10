@@ -2,7 +2,7 @@
  * @Author: doramart 
  * @Date: 2019-06-21 11:14:02 
  * @Last Modified by: dr
- * @Last Modified time: 2022-11-02 00:11:09
+ * @Last Modified time: 2022-12-10 00:06:07
  */
 
 
@@ -260,7 +260,7 @@ exports._safeDelete = async (ctx, Model, ids, updateObj = {}) => {
  * @param  {[type]} data    [description]
  */
 
-exports._update = async (ctx, Model, _id, data, query = {}) => {
+exports._update = async (ctx, Model, _id, data, query = {},inOption={}) => {
 
     if (_id) {
         query = _.assign({}, query, {
@@ -279,10 +279,14 @@ exports._update = async (ctx, Model, _id, data, query = {}) => {
     if (_.isEmpty(user)) {
         throw new Error(ctx.__('validate_error_params'));
     }
+    let option=Object.assign({
+        returnDocument:"after",
+        new:true,
+    },inOption)
 
     return await Model.findOneAndUpdate(query, {
         $set: data
-    });
+    },option);
 
 }
 
