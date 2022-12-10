@@ -34,8 +34,9 @@
     <div id="$addDate" class="date dateTimePicker">
         {# <label for="timeEvent">Choose time: </label> #}
         <div class="label">{{strName}}</div>
-        <input class="time" name="time" id="timeNewEvent" type="time" value="{{metaLog.strTime if dataLog else objDateTimeNow.strTimeNow}}" />
-        <input class="date" name="date" id="dateNewEvent" type="date" value="{{metaLog.strDate if dataLog else objDateTimeNow.strDateNow}}" />
+        <input class="time" name="time" id="timeNewEvent" type="time" value="{{metaLog.strTime if dataLog else objDateTimeNow.strTimeNow}}" onchange="editLog.eDateTimeChange(event)"/>
+        <input class="date" name="date" id="dateNewEvent" type="date" value="{{metaLog.strDate if dataLog else objDateTimeNow.strDateNow}}" onchange="editLog.eDateTimeChange(event)"/>
+        <input class="dateTime" name="dateTime" id="dateTimeNewEvent" type="hidden" value="{{metaLog.strDateTime if dataLog else objDateTimeNow.strDateTimeNow}}" />
     </div>
     <script>
 

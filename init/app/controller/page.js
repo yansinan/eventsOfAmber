@@ -16,6 +16,7 @@ class HomeController extends Controller {
       objDateTimeNow:{
         strDateNow:moment().format("YYYY-MM-DD"),
         strTimeNow:moment().format("HH:mm"),
+        strDateTimeNow:moment().format("YYYY-MM-DD HH:mm"),
       }
     }
     
@@ -34,7 +35,8 @@ class HomeController extends Controller {
     pageData.listTemplates=await this.service.meta.listChildrenOf("Template");
 
     // 查找Event清单
-    pageData.listEvents=await this.service.meta.listChildrenOf("Event");
+    // pageData.listEvents=await this.service.meta.listChildrenOf("Event");
+    pageData.listEvents=await this.service.event.listChildrenOf("efVGdFvLmP");//看Ipad节目
 
     let res=await this.service.meta.list(payload, {
       // query: {},

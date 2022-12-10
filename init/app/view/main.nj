@@ -1,3 +1,6 @@
+{# 垃圾桶 #}
+{% from "components/Button.nj" import buttonIcon %}
+
 {% extends "default.nj" %}
 
 {% block top %}
@@ -17,6 +20,21 @@
 
 {% block addNewRec %}
     {# 添加新记录 #}
+    {# 历史事件 #}
+    {% for ele in listEvents %}
+        <div class="border-1">
+            {{ele.name}}({{ele._id}})
+            {% for log in ele.list %}
+                {% if log.value %}
+                {{log.parent.name}}:{{log.strDateTime}}:{{log.value}}<br>
+                {% endif %}
+            {% endfor %}
+            {# 删除某条记录 #}
+            {{buttonIcon("secondary","trash-fill","editMeta.eBnRemoveEvent('"+ele._id+"')")}}
+
+            {# <button type="button" class="btn-close" onclick="" aria-label="Close"></button> #}
+        </div>
+    {% endfor %}
 
     <div class="accordion" id="accordionNewData">
         {%for template in listTemplates%}
@@ -25,7 +43,8 @@
                 {{template.name}}                    
             </button>
 
-            <div class="accordion-collapse collapse createEvent {{"show" if loop.index==1 else ""}}" data-bs-parent="#accordionNewData">
+            <div class="accordion-collapse collapse createEvent {{"show" if loop.index==1 else ""}}" data-bs-parent="#accordionNewData" data-id-template="{{template._id}}">
+                {# 添加||编辑事件 #}
                 {% for ele in template.list %}
                     {% if ele.parent.value=="Feeling" %}
                         {{Feeling(ele,objDateTimeNow,false)}}

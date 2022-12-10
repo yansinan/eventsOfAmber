@@ -7,7 +7,12 @@ const net={
                 return response.text();
             }).then(res => {
                 // 在这个then里面我们能拿到最终的数据
-                let objData=JSON.parse(res);
+                let objData={}
+                try{
+                    objData=JSON.parse(res);
+                }catch(e){
+                    debugger;
+                }     
                 if(objData.status==200){
                     console.log("res::",objData);
                     resolve(objData);
