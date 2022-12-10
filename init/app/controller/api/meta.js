@@ -2,8 +2,19 @@
 
 const Controller = require('egg').Controller;
 const moment=require("moment");
+const _ = require('lodash');
 
 class HomeController extends Controller {
+  _getService(model){
+    // 确认model,为后面取service
+    model=model || "meta";
+    model=model.toLowerCase();
+    const SERVICE=this.ctx.service[model];
+    if (_.isEmpty(SERVICE)) {
+      throw new Error('[controller.meta.set]没有service.'+model);
+    }
+    return SERVICE;
+  }
   // 添加页
   async list() {
     const { ctx } = this;
@@ -20,7 +31,6 @@ class HomeController extends Controller {
     // 读取收藏的专辑
     // pageData.listFavorites=await this.service.favorites.getFavorites("amber");
 
-    // const testDB=await this.service.meta.create({name:"ipad情绪"});
     let payload = ctx.query;
     let res=await this.service.meta.list(payload, {
       // query: {},
@@ -39,31 +49,53 @@ class HomeController extends Controller {
       ctx.throw(500,"模板渲染错误");
     }
   }
+
   // 添加|更新
   async set(){
     const { ctx } = this;
     let {model,id}=ctx.params;
-    id=id || "";
-    // 确认model,为后面取service
-    model=model || "Meta";
-    model=model.toLowerCase();
-    
-    // ctx.query;
-    // ctx.request.body //
+
+    let SERVICE=false;
+    try{
+      SERVICE=this._getService(model);
+    }catch(e){
+      debugger
+      throw e;
+    }
+    // 验证上传的数据
     const data=ctx.request.body;
-    let res={errors:true,};
-    // 判断是否新增？
-    let listAction=data._id ? data._id.split("new") : ["",model];
-    let isNew=listAction.length>1 && listAction[0]=="";
-    // 新增meta
-    if(isNew){
-      // let type=listAction[1];
-      res=await this.service[model].add(data);
-    }else{
-      // 非新增 确认库里有id
+    if (_.isEmpty(data)) {
+      throw new Error('[controller.meta.set]没有上传数据');
+    }
+    
+    let idMetaOwner=id || data._id || false;
+    // 区分添加||编辑
+    // // 判断是否新增？
+    // let isNew=_.isEmpty(data._id) && _.isEmpty(idMetaOwner)
+    // if(isNew){
+    //   // 新增meta
+    //   res=await SERVICE.add(data);
+    // }else{
+    //   // 编辑非新增 确认库里有id
+    //   // 验证idMetaOwner
+    //   let resQuery=await SERVICE.getById(idMetaOwner);
+
+    //   if(_.isEmpty(resQuery._id)){
+    //     debugger;
+    //     throw new Error(`[controller.meta.set]id=${controller.meta}不存在`);
+    //   }
+    //   // 更新metaOwner
+    //   res=await SERVICE.update(idMetaOwner,data);     
+    // }     
+    // // 获取完整的metaOwner
+    // res=await SERVICE.getById(idMetaOwner);
+
+    let res={error:true};
+    try{
+      res=await SERVICE.set(idMetaOwner,data,{},{})
+    }catch(e){
       debugger;
     }
-    
     // debugger;
     if(!res.errors){
       ctx.body={
@@ -73,37 +105,81 @@ class HomeController extends Controller {
       }
     }
   }
-  // 更新
-  async update(){
-    const { ctx } = this;
-    let {id}=ctx.params;
-    
-    if(!id)throw Error("api.update没有指定id");
-    // 确认id有效;
-    let resFind=await this.service.meta.get({
-      query:{
-        _id:id,
-      }
-    })
-    if(!resFind || !resFind._id)throw Error(`数据库中未找到[id:${id}]`);
-    const model=resFind && resFind.parent && resFind.parent.value ? resFind.parent.value : "meta";
-    // ctx.query;
-    // ctx.request.body //
-    const data=ctx.request.body;
-    let res={errors:true,};
-    // debugger;
 
-    res=await this.service.meta.update(id,data);
+  // // list处理,必须有idMetaOwner
+  // async list(){
+  //   const { ctx } = this;
+  //   let {model,id}=ctx.params;
     
-    // debugger;
-    if(!res.errors){
-      ctx.body={
-        status:200,
-        dom:"",
-        res,
-      }
-    }
-  }
+  //   let SERVICE=false;
+  //   try{
+  //     SERVICE=this._getService(model);
+  //   }catch(e){
+  //     debugger
+  //     throw e;
+  //   }
+    
+  //   // 验证上传的数据
+  //   const data=ctx.request.body;
+  //   if (_.isEmpty(data)) {
+  //     throw new Error('[controller.meta.set]没有上传数据');
+  //   }
+  //   // 必须有idMetaOwner
+  //   let idMetaOwner=id || data._id || false;
+  //   if(_.isEmpty(idMetaOwner)){
+  //     throw  new Error('[controller.meta.set]没有上传数据');
+  //   }
+
+  //   // 检查list有数据，且为数组
+  //   if(!_.isEmpty(data.list) && Array.isArray(data.list)){
+  //     // 如果list为字符串
+  //       // 检查数据库里id是否存在
+  //       // 存在则更新为新id 
+  //       // 不存在删除
+  //     // 如果list为对象，直接[log].set
+  //     let listObjs=data.list.filter(v=>(typeof(v)=="object"));
+
+
+  //     // 组装新list
+  //     let listAllIds=data.list.filter(v=>{
+  //       return v._id || (typeof(v) =="string" ? v : false);
+  //     }).map(v=>(v._id || v));
+  //     // 最终更新到metaOwner
+  //   }
+  // }
+  
+  // // 更新
+  // async update(){
+  //   const { ctx } = this;
+  //   let {id}=ctx.params;
+    
+  //   if(!id)throw Error("api.update没有指定id");
+  //   // 确认id有效;
+  //   let resFind=await this.service.meta.get({
+  //     query:{
+  //       _id:id,
+  //     }
+  //   })
+  //   if(!resFind || !resFind._id)throw Error(`数据库中未找到[id:${id}]`);
+  //   const model=resFind && resFind.parent && resFind.parent.value ? resFind.parent.value : "meta";
+  //   // ctx.query;
+  //   // ctx.request.body //
+  //   const data=ctx.request.body;
+  //   let res={errors:true,};
+  //   // debugger;
+
+  //   res=await this.service.meta.update(id,data);
+    
+  //   // debugger;
+  //   if(!res.errors){
+  //     ctx.body={
+  //       status:200,
+  //       dom:"",
+  //       res,
+  //     }
+  //   }
+  // }
+  
   // 删除
   async remove(){
     const { ctx } = this;
@@ -135,7 +211,13 @@ class HomeController extends Controller {
     console.warn("关联",targetIds,"有",listMetas.length,"个=>","list:targetIds",targetIds,listIdOwners)
 
     // 删除
-    let res=await this.service.meta.removes(ctx,targetIds);
+    let res=false;
+    try{
+      res=await this.service.meta.removes(ctx,targetIds,"_id",true);
+    }catch(e){
+      debugger;
+    }
+    console.warn("删除结果",res)
     if(res.ok==1){
       ctx.body={
         status:200,
