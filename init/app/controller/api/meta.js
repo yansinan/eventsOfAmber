@@ -276,6 +276,7 @@ class HomeController extends Controller {
   }
   // 添加|更新
   async setList(){
+    debugger;// 這裏應該棄用了
     const { ctx } = this;
     let {model,id,idElement}=ctx.params;
     let idMetaOwner=id;

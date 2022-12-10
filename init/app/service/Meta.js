@@ -2,7 +2,7 @@
  * @Author: dr 
  * @Date: 2022-11-01 20:02:02 
  * @Last Modified by: dr
- * @Last Modified time: 2022-12-10 00:18:35
+ * @Last Modified time: 2022-12-10 01:00:10
  */
 // app/service/user.js
 const Service = require('egg').Service;
@@ -92,8 +92,9 @@ class UserService extends Service {
     }
 
 
-    async count(params = {}) {
-        return _count(this.model, params);
+    async count(query = {}) {
+        await this.model.countDocuments(query);
+        // return _count(this.model, query);
     }
     // general里_removes特性：
     // ctx用来通知logger,ctx.__()报错
@@ -105,6 +106,10 @@ class UserService extends Service {
         //     }
         // })
         return _removes(ctx, this.model, values, key);
+    }
+    async create(payload) {
+        return await this.model.create(payload);
+        // return _create(this.model, payload);
     }
     // // 添加
     // async add(data) {
@@ -126,29 +131,26 @@ class UserService extends Service {
 
     //     return _create(this.model, payload);
     // }
-    async create(payload) {
-        return _create(this.model, payload);
-    }
-    async update(_id, payload,inOption={}) {
-        let isAtomic=false;
-        // 检查是否有原子操作;
-        for(let k in payload){
-            // $命令都添加
-            if(k.indexOf("$")==0) isAtomic=true;
-        }
-        let option=this._getOptionUpdate(inOption);
-        return isAtomic?this.updateAllowAtomic(_id, payload,{},option):_update(this.ctx, this.model, _id, payload,{},option);
-    }
-    async updateAllowAtomic(_id, payload, query = {},inOption={}) {
-        try{
-            query=this._getQuery(_id,payload, query);
-        }catch(e){
-            debugger;
-            throw e;
-        }
-        let option=this._getOptionUpdate(inOption);
-        return await this.model.findOneAndUpdate(query, payload,option);
-    }    
+    // async update(_id, payload,inOption={}) {
+    //     let isAtomic=false;
+    //     // 检查是否有原子操作;
+    //     for(let k in payload){
+    //         // $命令都添加
+    //         if(k.indexOf("$")==0) isAtomic=true;
+    //     }
+    //     let option=this._getOptionUpdate(inOption);
+    //     return isAtomic?this.updateAllowAtomic(_id, payload,{},option):_update(this.ctx, this.model, _id, payload,{},option);
+    // }
+    // async updateAllowAtomic(_id, payload, query = {},inOption={}) {
+    //     try{
+    //         query=this._getQuery(_id,payload, query);
+    //     }catch(e){
+    //         debugger;
+    //         throw e;
+    //     }
+    //     let option=this._getOptionUpdate(inOption);
+    //     return await this.model.findOneAndUpdate(query, payload,option);
+    // }    
 
     // 创建||更新
     _getQuery(_id,payload, query = {}){
@@ -202,6 +204,9 @@ class UserService extends Service {
         return listIds;
     }
     // 更新或新建
+    async update(_id, payload) {
+        return await this.set(_id,payload);
+    }
     async set(_id, payload , query = {},inOption={}){
         try{
             // 返回新文档，没有满足query则创建
@@ -264,12 +269,17 @@ class UserService extends Service {
         populate = [],
         files = null
     } = {}) {
-        return _item(this.ctx, this.model, {
-            files: files,
-            query: query,
-            populate: !_.isEmpty(populate) ? populate : this.constListPopulate,
-
-        })
+        if (query._id && !shortid.isValid(query._id)) {
+            debugger;
+            throw new Error(this.ctx.__('validate_error_params'));
+        }
+    
+        return await this.model.findOne(query, files).populate(!_.isEmpty(populate) ? populate : this.constListPopulate).exec();
+        // return _item(this.ctx, this.model, {
+        //     files: files,
+        //     query: query,
+        //     populate: !_.isEmpty(populate) ? populate : this.constListPopulate,
+        // })
     }
     // id检索
     async getById(inId,{
@@ -281,7 +291,7 @@ class UserService extends Service {
         if(_.isEmpty(idMetaOwner)){
             throw new Error('[service.meta.getById]没有id.');
         }
-        return _item(this.ctx, this.model, {
+        return this.get({
             files: files,
             query: {_id:idMetaOwner},
             populate: !_.isEmpty(populate) ? populate : this.constListPopulate,
