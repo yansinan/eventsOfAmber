@@ -21,7 +21,7 @@
         </script>
         <script type="module" src='/public/js/main.js'></script>
         {% from "components/TimerPicker.nj" import DateTimePicker %}
-        {% from "components/Feeling.nj" import FeelingRadio,Feeling %}
+        {% from "components/Feeling.nj" import FeelingFace,FeelingRadio,Feeling %}
         {% from "components/Comment.nj" import Comment %}
         {% from "components/EditMeta.nj" import editMeta,addMeta,editListMetas %}
 

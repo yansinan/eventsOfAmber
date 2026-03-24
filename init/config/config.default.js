@@ -29,6 +29,12 @@ module.exports = appInfo => {
       },
     },
   };
+  // 暂时关闭csrf验证
+  config.security = {
+    csrf: {
+      enable: false,
+    },
+  };
   // add your user config here
   const userConfig = {
     // myAppName: 'egg',

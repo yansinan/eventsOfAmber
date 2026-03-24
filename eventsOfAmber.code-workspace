@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "init"
+		},
+		{
+			"path": "../bilibiliForAmber"
+		}
+	],
+	"settings": {}
+}
